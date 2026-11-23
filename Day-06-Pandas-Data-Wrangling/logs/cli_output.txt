@@ -1,0 +1,8 @@
+Read 10 records: 7 valid, 3 rejected.
+cleaned_tickets: /Users/lakshit_halcer/Desktop/Day6 /Day-06-Pandas-Data-Wrangling/data/processed/cleaned_tickets.csv
+rejected_rows: /Users/lakshit_halcer/Desktop/Day6 /Day-06-Pandas-Data-Wrangling/data/processed/rejected_rows.csv
+data_quality: /Users/lakshit_halcer/Desktop/Day6 /Day-06-Pandas-Data-Wrangling/data/processed/data_quality.csv
+priority_summary: /Users/lakshit_halcer/Desktop/Day6 /Day-06-Pandas-Data-Wrangling/data/processed/priority_summary.csv
+status_summary: /Users/lakshit_halcer/Desktop/Day6 /Day-06-Pandas-Data-Wrangling/data/processed/status_summary.csv
+category_summary: /Users/lakshit_halcer/Desktop/Day6 /Day-06-Pandas-Data-Wrangling/data/processed/category_summary.csv
+rating_summary: /Users/lakshit_halcer/Desktop/Day6 /Day-06-Pandas-Data-Wrangling/data/processed/rating_summary.csv

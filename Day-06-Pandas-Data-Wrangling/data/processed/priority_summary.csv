@@ -1,0 +1,5 @@
+priority,tickets,mean_resolution_hours,rated_tickets,mean_rating
+urgent,1,1.5,1,3.0
+high,2,,1,3.0
+medium,2,2.5,2,4.5
+low,2,6.25,2,4.0

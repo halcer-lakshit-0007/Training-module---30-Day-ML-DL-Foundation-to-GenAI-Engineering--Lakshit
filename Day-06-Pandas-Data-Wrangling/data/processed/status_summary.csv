@@ -1,0 +1,5 @@
+status,tickets,mean_resolution_hours,rated_tickets,mean_rating
+open,2,,1,3.0
+pending,2,1.75,2,3.5
+resolved,1,8.0,1,4.0
+closed,2,3.75,2,4.5

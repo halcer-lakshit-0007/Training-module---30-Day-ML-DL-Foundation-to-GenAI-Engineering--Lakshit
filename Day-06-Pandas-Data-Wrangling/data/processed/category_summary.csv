@@ -1,0 +1,6 @@
+category,tickets,mean_resolution_hours,rated_tickets,mean_rating
+billing,2,3.0,1,5.0
+technical,3,6.25,3,3.67
+account,1,2.0,1,4.0
+general,0,,0,
+unknown,1,1.5,1,3.0
