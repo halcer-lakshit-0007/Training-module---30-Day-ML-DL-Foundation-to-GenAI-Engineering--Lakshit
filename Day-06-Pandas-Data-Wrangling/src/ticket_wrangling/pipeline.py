@@ -21,6 +21,7 @@ PathLike = Union[str, Path]
 class PipelineResult:
     """All deterministic outputs from one input file."""
 
+    source_path: Path
     raw: pd.DataFrame
     cleaned: pd.DataFrame
     rejected: pd.DataFrame
@@ -138,6 +139,7 @@ def run_pipeline(path: PathLike) -> PipelineResult:
     raw = read_raw_csv(path)
     cleaning = clean_tickets(raw)
     return PipelineResult(
+        source_path=Path(path).resolve(),
         raw=raw,
         cleaned=cleaning.cleaned,
         rejected=cleaning.rejected,

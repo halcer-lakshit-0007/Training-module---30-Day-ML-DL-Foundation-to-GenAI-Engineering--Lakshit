@@ -74,7 +74,7 @@ The command reports counts and writes:
 - `data_quality.csv`
 - `priority_summary.csv`, `status_summary.csv`, `category_summary.csv`, `rating_summary.csv`
 
-Expected input/schema errors are printed to stderr and return exit code 2. The source CSV is never overwritten.
+Before writing, every output path is compared with the resolved input path, including existing filesystem aliases. If any output would overwrite the source, the command refuses the run with exit code 2 before writing any output. Expected input/schema errors also return exit code 2. The source CSV is never overwritten.
 
 ## 6. Schema and cleaning assumptions
 
@@ -97,8 +97,8 @@ Required columns: `id`, `customer`, `priority`, `category`, `status`, `descripti
 | `category` | Missing or unrecognized values become the explicit `unknown` sentinel, following Day 03's contract |
 | `description` | Required; values longer than 500 characters reject the row |
 | `created_at` | Required ISO 8601 date/time; invalid values reject the row and valid values become pandas datetime values |
-| `resolution_time_hours` | Optional finite number >= 0; blank stays missing; invalid, infinite or negative values reject the row |
-| `customer_rating` | Optional whole number from 1 to 5; blank stays missing; invalid or out-of-range values reject the row |
+| `resolution_time_hours` | Optional finite number >= 0; blank stays missing; invalid syntax, unrepresentable overflow, infinite or negative values reject the row |
+| `customer_rating` | Optional whole number from 1 to 5; blank stays missing; invalid syntax, unrepresentable integers or out-of-range values reject the row |
 
 Cleaning uses a copy of the input frame. Rejected rows are excluded from analytics; optional missing numeric values are excluded from means, not counted as zero. Each rejected row gets one or more stable, field-level issue descriptions.
 
@@ -119,6 +119,7 @@ Actual result: see [`logs/test_results.txt`](logs/test_results.txt). The canonic
 ## 9. Limitations
 
 - The pipeline reads each CSV into memory and is intended for training-sized tabular data, not distributed or streaming workloads.
+- The CLI refuses an output directory if any generated CSV path resolves to or aliases the input file; select a separate output directory.
 - Dates are parsed as ISO 8601; locale-specific date guesses are deliberately not attempted.
 - Category normalization intentionally collapses blank and unrecognized values to `unknown`; the quality report makes the resulting unknown-category count visible.
 - The raw sample contains customer and description text. The rejection report avoids copying those free-text fields, but the raw source itself remains available in `data/raw/`.

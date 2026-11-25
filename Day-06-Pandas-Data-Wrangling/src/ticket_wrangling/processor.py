@@ -90,8 +90,12 @@ def clean_tickets(raw: pd.DataFrame) -> CleaningResult:
     valid_hours_text = hours_text.str.fullmatch(_NUMBER_TEXT).fillna(False)
     hours = pd.to_numeric(hours_text.mask(hours_text.eq("")), errors="coerce")
     add_issue(
-        hours_text.ne("") & (~valid_hours_text | hours.isna()),
+        hours_text.ne("") & ~valid_hours_text,
         "resolution_time_hours is not numeric",
+    )
+    add_issue(
+        hours_text.ne("") & valid_hours_text & hours.isna(),
+        "resolution_time_hours is not representable as a finite number",
     )
     finite_hours = pd.Series(
         np.isfinite(hours.fillna(0).to_numpy(dtype="float64")),
@@ -109,6 +113,10 @@ def clean_tickets(raw: pd.DataFrame) -> CleaningResult:
     add_issue(
         rating_text.ne("") & ~valid_integer_text,
         "customer_rating must be a whole number",
+    )
+    add_issue(
+        rating_text.ne("") & valid_integer_text & numeric_ratings.isna(),
+        "customer_rating is not representable as a number",
     )
     add_issue(
         numeric_ratings.notna()

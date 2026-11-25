@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 
 import pandas as pd
@@ -15,6 +16,24 @@ DAY03_SAMPLE = (
     / "raw"
     / "tickets.csv"
 )
+OUTPUT_FILENAMES = (
+    "cleaned_tickets.csv",
+    "rejected_rows.csv",
+    "data_quality.csv",
+    "priority_summary.csv",
+    "status_summary.csv",
+    "category_summary.csv",
+    "rating_summary.csv",
+)
+
+
+def _write_single_ticket(path: Path) -> None:
+    path.write_text(
+        "id,customer,priority,category,status,description,created_at,"
+        "resolution_time_hours,customer_rating\n"
+        "T1,A,high,billing,closed,desc,2024-01-01,3,4\n",
+        encoding="utf-8",
+    )
 
 
 def test_day03_sample_is_cleaned_without_changing_raw_input() -> None:
@@ -111,3 +130,34 @@ def test_writer_keeps_each_output_separate_and_does_not_write_raw(
     assert all(path.is_file() for path in outputs.values())
     assert not (output_dir / "tickets.csv").exists()
     assert len(pd.read_csv(outputs["cleaned_tickets"])) == 7
+
+
+@pytest.mark.parametrize("filename", OUTPUT_FILENAMES)
+def test_writer_rejects_input_path_collision_without_changing_bytes(
+    tmp_path: Path, filename: str
+) -> None:
+    source = tmp_path / filename
+    _write_single_ticket(source)
+    original_digest = hashlib.sha256(source.read_bytes()).digest()
+    result = run_pipeline(source)
+
+    with pytest.raises(DataQualityError, match="Refusing to overwrite input CSV"):
+        write_outputs(result, tmp_path)
+
+    assert hashlib.sha256(source.read_bytes()).digest() == original_digest
+    assert list(tmp_path.iterdir()) == [source]
+
+
+def test_writer_rejects_symlink_alias_of_input(tmp_path: Path) -> None:
+    source = tmp_path / "source.csv"
+    _write_single_ticket(source)
+    output_dir = tmp_path / "processed"
+    output_dir.mkdir()
+    (output_dir / "cleaned_tickets.csv").symlink_to(source)
+    original_digest = hashlib.sha256(source.read_bytes()).digest()
+    result = run_pipeline(source)
+
+    with pytest.raises(DataQualityError, match="Refusing to overwrite input CSV"):
+        write_outputs(result, output_dir)
+
+    assert hashlib.sha256(source.read_bytes()).digest() == original_digest

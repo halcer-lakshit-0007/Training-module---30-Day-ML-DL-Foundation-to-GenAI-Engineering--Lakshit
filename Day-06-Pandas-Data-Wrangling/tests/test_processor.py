@@ -35,9 +35,24 @@ def test_cleaning_normalizes_values_and_keeps_missing_values(ticket_frame: pd.Da
         ("created_at", "not-a-date", "created_at is not a valid ISO 8601 date"),
         ("resolution_time_hours", "-1", "resolution_time_hours must not be negative"),
         ("resolution_time_hours", "inf", "resolution_time_hours must be finite"),
+        (
+            "resolution_time_hours",
+            "1e400",
+            "resolution_time_hours is not representable as a finite number",
+        ),
+        (
+            "resolution_time_hours",
+            "9" * 1000,
+            "resolution_time_hours is not representable as a finite number",
+        ),
         ("resolution_time_hours", "2_0", "resolution_time_hours is not numeric"),
         ("customer_rating", "3.5", "customer_rating must be a whole number"),
         ("customer_rating", "6", "customer_rating must be between 1 and 5"),
+        (
+            "customer_rating",
+            "9" * 1000,
+            "customer_rating is not representable as a number",
+        ),
     ],
 )
 def test_invalid_values_reject_only_the_affected_row(

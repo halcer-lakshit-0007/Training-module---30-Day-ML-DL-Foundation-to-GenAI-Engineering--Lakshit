@@ -26,20 +26,20 @@
 
 ## 3. Tests and Experiment Results
 
-The repository contains **23 passing test cases** across four test modules. The focused cases are listed here so the report and checked-in tests describe the same coverage.
+The repository contains **35 passing test cases** across four test modules. The focused cases include the two code-review regressions: numeric overflow must not turn into a silently missing value, and output-path collisions must not overwrite the source.
 
 | Test module | Cases covered |
 |---|---|
-| `tests/test_processor.py` — 14 | Normalization, output dtypes, missing-value preservation and input immutability; 9 invalid-value variants (missing customer, unsupported priority/status, malformed date, negative/infinite/non-numeric hours, fractional/out-of-range rating); duplicate IDs ignoring case and whitespace; required fields and description length; missing/duplicate schema headers; absent optional numeric columns |
-| `tests/test_pipeline.py` — 6 | Day 03 sample yields 7 valid/3 rejected without changing raw data; missing required headers and extra CSV fields; malformed quoting; header-only input and short rows; quality counts and missingness; separate output files without writing raw input |
+| `tests/test_processor.py` — 17 | Normalization, output dtypes, missing-value preservation and input immutability; 12 invalid-value variants including a 1,000-digit rating and numeric overflow; duplicate IDs ignoring case and whitespace; required fields and description length; missing/duplicate schema headers; absent optional numeric columns |
+| `tests/test_pipeline.py` — 14 | Day 03 sample yields 7 valid/3 rejected without changing raw data; missing required headers and extra CSV fields; malformed quoting; header-only input and short rows; quality counts and missingness; separate output files; collision rejection for all seven generated outputs; symlink alias collision and source-byte preservation |
 | `tests/test_analytics.py` — 2 | Hand-checked priority/status/category/rating summaries; empty summaries and input immutability |
-| `tests/test_cli.py` — 1 | CLI succeeds and writes the expected processed outputs |
+| `tests/test_cli.py` — 2 | CLI succeeds and writes the expected processed outputs; collision exits nonzero and preserves input bytes |
 
-Test command: `python -m pytest -q -W error`. Result: **23 passed** in `logs/test_results.txt`. The default CLI run reads 10 sample records (7 valid, 3 rejected); its output is in `logs/cli_output.txt`.
+Test command: `python -m pytest -q -W error`. Result: **35 passed** in `logs/test_results.txt`. The default CLI run reads 10 sample records (7 valid, 3 rejected); its output is in `logs/cli_output.txt`.
 
 ## 4. Bug or Challenge and Root Cause
 
-The Day 03 sample has intentionally invalid rows and missing optional numeric fields. Treating every blank as zero would have altered means and hidden the difference between "not recorded" and a real zero. The pipeline instead retains missing numeric values and computes means over observed values only; tests check both the missing counts and expected group means.
+The review exposed two boundary cases: a very large integer rating could become `NA` during numeric coercion without a rejection reason, and a generated CSV could resolve to the input path. The parser now rejects non-empty unrepresentable numeric tokens, and the writer validates all resolved output paths before writing. Regression tests assert stable reasons and verify source-file hashes remain unchanged on collisions.
 
 ## 5. Design Decision
 
