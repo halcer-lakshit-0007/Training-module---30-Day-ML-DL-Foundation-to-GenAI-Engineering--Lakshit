@@ -1,0 +1,10 @@
+column,dtype,non_null,missing,missing_percent,unique_values
+id,string,7,0,0.0,7
+customer,string,7,0,0.0,7
+priority,string,7,0,0.0,4
+category,string,7,0,0.0,4
+status,string,7,0,0.0,4
+description,string,7,0,0.0,7
+resolution_time_hours,float64,5,2,28.57,5
+customer_rating,Int64,6,1,14.29,3
+created_at,datetime64[ns],7,0,0.0,7

@@ -1,0 +1,14 @@
+field,value,tickets,share_percent
+category,billing,2,28.57
+category,technical,3,42.86
+category,account,1,14.29
+category,general,0,0.0
+category,unknown,1,14.29
+priority,urgent,1,14.29
+priority,high,2,28.57
+priority,medium,2,28.57
+priority,low,2,28.57
+status,open,2,28.57
+status,pending,2,28.57
+status,resolved,1,14.29
+status,closed,2,28.57

@@ -9,3 +9,5 @@ Consolidated repository for the HALCER 30-day training programme. Each day lives
 | 03 | Python Engineering Practices — Exceptions & Testing | [Day-03-Python-Engineering-Practices-Exceptions-Testing](Day-03-Python-Engineering-Practices-Exceptions-Testing/) |
 | 04 | Streamlit & Application Basics | [Day-04-Streamlit-Application-Basics](Day-04-Streamlit-Application-Basics/) |
 | 05 | NumPy Fundamentals | [Day-05-NumPy-Fundamentals](Day-05-NumPy-Fundamentals/) |
+| 06 | Pandas Data Wrangling | [Day-06-Pandas-Data-Wrangling](Day-06-Pandas-Data-Wrangling/) |
+| 07 | Data Visualization & Exploratory Data Analysis | [Day-07-Data-Visualization-EDA](Day-07-Data-Visualization-EDA/) |

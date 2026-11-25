@@ -1,0 +1,5 @@
+-e ../Day-06-Pandas-Data-Wrangling
+matplotlib==3.9.4
+seaborn==0.13.2
+pyparsing==3.0.9
+pytest==8.4.2

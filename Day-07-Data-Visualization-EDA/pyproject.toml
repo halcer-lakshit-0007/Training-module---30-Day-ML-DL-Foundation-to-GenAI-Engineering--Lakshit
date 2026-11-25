@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ticket-eda"
+version = "1.0.0"
+description = "Day 07 - reproducible exploratory analysis and visualization"
+requires-python = ">=3.9"
+dependencies = [
+    "pandas==2.2.3",
+    "matplotlib==3.9.4",
+    "seaborn==0.13.2",
+    "pyparsing==3.0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2"]
+
+[project.scripts]
+ticket-eda = "ticket_eda.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [
+    "src",
+    "../Day-06-Pandas-Data-Wrangling/src",
+]
+addopts = "-ra --strict-markers"
