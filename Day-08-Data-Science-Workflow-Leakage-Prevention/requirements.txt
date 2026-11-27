@@ -1,0 +1,5 @@
+-e ../Day-06-Pandas-Data-Wrangling
+pandas==2.2.3
+scikit-learn==1.5.2
+pyparsing==3.0.9
+pytest==8.4.2

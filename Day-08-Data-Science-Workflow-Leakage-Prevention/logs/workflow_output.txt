@@ -1,0 +1,6 @@
+Read 1212 records; retained 1172. Splits: {'train': 690, 'validation': 180, 'test': 302}.
+most_frequent_baseline validation: macro-F1=0.062, balanced accuracy=0.200
+tfidf_logistic_regression validation: macro-F1=0.990, balanced accuracy=0.990
+most_frequent_baseline test: macro-F1=0.070, balanced accuracy=0.200
+tfidf_logistic_regression test: macro-F1=0.987, balanced accuracy=0.987
+Report: /Users/lakshit_halcer/Desktop/Day6 /Day-08-Data-Science-Workflow-Leakage-Prevention/reports/workflow_report.md

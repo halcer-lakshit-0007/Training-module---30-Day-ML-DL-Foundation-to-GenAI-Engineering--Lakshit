@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ticket-workflow"
+version = "1.0.0"
+description = "Day 08 - ticket classification workflow and leakage prevention"
+requires-python = ">=3.9"
+dependencies = [
+    "pandas==2.2.3",
+    "scikit-learn==1.5.2",
+    "pyparsing==3.0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2"]
+
+[project.scripts]
+ticket-workflow = "ticket_workflow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [
+    "src",
+    "../Day-06-Pandas-Data-Wrangling/src",
+]
+addopts = "-ra --strict-markers"

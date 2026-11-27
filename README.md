@@ -11,3 +11,4 @@ Consolidated repository for the HALCER 30-day training programme. Each day lives
 | 05 | NumPy Fundamentals | [Day-05-NumPy-Fundamentals](Day-05-NumPy-Fundamentals/) |
 | 06 | Pandas Data Wrangling | [Day-06-Pandas-Data-Wrangling](Day-06-Pandas-Data-Wrangling/) |
 | 07 | Data Visualization & Exploratory Data Analysis | [Day-07-Data-Visualization-EDA](Day-07-Data-Visualization-EDA/) |
+| 08 | Data Science Workflow & Leakage Prevention | [Day-08-Data-Science-Workflow-Leakage-Prevention](Day-08-Data-Science-Workflow-Leakage-Prevention/) |

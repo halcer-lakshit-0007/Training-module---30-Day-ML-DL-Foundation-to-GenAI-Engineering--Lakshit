@@ -1,0 +1,5 @@
+model,split,rows,macro_f1,balanced_accuracy
+most_frequent_baseline,validation,180,0.061972,0.200000
+tfidf_logistic_regression,validation,180,0.990000,0.990000
+most_frequent_baseline,test,302,0.069945,0.200000
+tfidf_logistic_regression,test,302,0.987298,0.987247
