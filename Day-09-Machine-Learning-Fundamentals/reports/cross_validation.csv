@@ -1,0 +1,3 @@
+model,fold_count,mean_macro_f1,std_macro_f1
+most_frequent_baseline,5,0.072206,0.000952
+tfidf_logistic_regression,5,0.983953,0.011640

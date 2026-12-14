@@ -1,0 +1,243 @@
+model,ticket_id,created_at,actual,predicted,description,channel,priority
+most_frequent_baseline,T000426,2025-10-01,Billing,Shipping,Discount did not apply.,Email,High
+most_frequent_baseline,T001131,2025-10-01,Account,Shipping,Password reset link has expired.,Phone,Critical
+most_frequent_baseline,T000467,2025-10-02,Billing,Shipping,Invoice total is incorrect.,Phone,Critical
+most_frequent_baseline,T000773,2025-10-02,Technical,Shipping,Background worker uses excessive memory.,Email,Medium
+most_frequent_baseline,T000221,2025-10-03,Billing,Shipping,Charged twice for subscription.,Web Form,High
+most_frequent_baseline,T000253,2025-10-03,Billing,Shipping,Invoice total is incorrect.,Web Form,Medium
+most_frequent_baseline,T000861,2025-10-03,Product,Shipping,Mobile layout is hard to use.,Chat,Medium
+most_frequent_baseline,T000059,2025-10-04,Billing,Shipping,Charged twice for subscription.,Chat,High
+most_frequent_baseline,T000229,2025-10-04,Product,Shipping,Customer asks about product availability.,Email,Medium
+most_frequent_baseline,T000417,2025-10-04,Account,Shipping,Account is locked after sign-in attempts.,Web Form,High
+most_frequent_baseline,T000702,2025-10-04,Product,Shipping,Documentation is difficult to follow.,Email,Low
+most_frequent_baseline,T001189,2025-10-04,Product,Shipping,Customer asks about product availability.,Email,High
+most_frequent_baseline,T000629,2025-10-05,Account,Shipping,Verification code was not delivered.,Email,Low
+most_frequent_baseline,T000219,2025-10-06,Product,Shipping,Documentation is difficult to follow.,Email,Medium
+most_frequent_baseline,T001046,2025-10-06,Account,Shipping,Account is locked after sign-in attempts.,Phone,Medium
+most_frequent_baseline,T000178,2025-10-07,Billing,Shipping,Invoice total is incorrect.,Email,Medium
+most_frequent_baseline,T000792,2025-10-07,Billing,Shipping,Refund has not arrived.,Email,High
+most_frequent_baseline,T001002,2025-10-07,Technical,Shipping,Application crashes during startup.,Chat,Low
+most_frequent_baseline,T000306,2025-10-09,Technical,Shipping,Background worker uses excessive memory.,Email,High
+most_frequent_baseline,T000598,2025-10-09,Billing,Shipping,Refund has not arrived.,Web Form,Medium
+most_frequent_baseline,T000761,2025-10-09,Billing,Shipping,Discount did not apply.,Web Form,Critical
+most_frequent_baseline,T000881,2025-10-09,Account,Shipping,Account is locked after sign-in attempts.,Phone,Low
+most_frequent_baseline,T000851,2025-10-10,Technical,Shipping,Request times out under load.,Email,Medium
+most_frequent_baseline,T000867,2025-10-10,Account,Shipping,Verification code was not delivered.,Chat,Medium
+most_frequent_baseline,T000952,2025-10-10,Billing,Shipping,Discount did not apply.,Chat,Low
+most_frequent_baseline,T001075,2025-10-10,Technical,Shipping,Application crashes during startup.,Phone,Critical
+most_frequent_baseline,T000010,2025-10-11,Product,Shipping,Documentation is difficult to follow.,Phone,Medium
+most_frequent_baseline,T000267,2025-10-11,Technical,Shipping,Login endpoint returns an error.,Chat,Medium
+most_frequent_baseline,T000357,2025-10-11,Technical,Shipping,Request times out under load.,Chat,Medium
+most_frequent_baseline,T001037,2025-10-11,Technical,Shipping,Login endpoint returns an error.,Phone,Medium
+most_frequent_baseline,T001093,2025-10-11,Account,Shipping,Password reset link has expired.,Email,Low
+most_frequent_baseline,T001125,2025-10-11,Technical,Shipping,Request times out under load.,Phone,Low
+most_frequent_baseline,T001185,2025-10-11,Account,Shipping,Password reset link has expired.,Chat,High
+most_frequent_baseline,T000121,2025-10-12,Account,Shipping,Account is locked after sign-in attempts.,Email,High
+most_frequent_baseline,T000859,2025-10-12,Billing,Shipping,Invoice total is incorrect.,Chat,High
+most_frequent_baseline,T000917,2025-10-12,Technical,Shipping,Login endpoint returns an error.,Chat,High
+most_frequent_baseline,T001188,2025-10-12,Technical,Shipping,Application crashes during startup.,Web Form,Medium
+most_frequent_baseline,T000926,2025-10-13,Technical,Shipping,Application crashes during startup.,Chat,Medium
+most_frequent_baseline,T000362,2025-10-14,Technical,Shipping,Background worker uses excessive memory.,Web Form,High
+most_frequent_baseline,T000641,2025-10-14,Technical,Shipping,Application crashes during startup.,Chat,Critical
+most_frequent_baseline,T000122,2025-10-15,Technical,Shipping,Request times out under load.,Web Form,High
+most_frequent_baseline,T000633,2025-10-15,Account,Shipping,Password reset link has expired.,Phone,Low
+most_frequent_baseline,T000766,2025-10-15,Technical,Shipping,Application crashes during startup.,Phone,High
+most_frequent_baseline,T000954,2025-10-15,Account,Shipping,Verification code was not delivered.,Phone,Medium
+most_frequent_baseline,T000032,2025-10-16,Billing,Shipping,Refund has not arrived.,Web Form,Low
+most_frequent_baseline,T000097,2025-10-16,Product,Shipping,Mobile layout is hard to use.,Chat,Low
+most_frequent_baseline,T000115,2025-10-16,Technical,Shipping,Login endpoint returns an error.,Chat,Medium
+most_frequent_baseline,T000853,2025-10-16,Account,Shipping,,Email,Medium
+most_frequent_baseline,T000015,2025-10-17,Billing,Shipping,Invoice total is incorrect.,Email,Low
+most_frequent_baseline,T000206,2025-10-17,Billing,Shipping,Discount did not apply.,Phone,Medium
+most_frequent_baseline,T000647,2025-10-17,Technical,Shipping,Login endpoint returns an error.,Social,Low
+most_frequent_baseline,T001151,2025-10-17,Product,Shipping,Documentation is difficult to follow.,Email,High
+most_frequent_baseline,T000389,2025-10-18,Technical,Shipping,Application crashes during startup.,Phone,Critical
+most_frequent_baseline,T000728,2025-10-18,Account,Shipping,Account is locked after sign-in attempts.,Social,High
+most_frequent_baseline,T001144,2025-10-18,Billing,Shipping,Charged twice for subscription.,Phone,High
+most_frequent_baseline,T000365,2025-10-19,Account,Shipping,Account is locked after sign-in attempts.,Email,Low
+most_frequent_baseline,T000991,2025-10-19,Account,Shipping,Password reset link has expired.,Web Form,High
+most_frequent_baseline,T001135,2025-10-19,Billing,Shipping,Refund has not arrived.,Chat,Low
+most_frequent_baseline,T000186,2025-10-20,Product,Shipping,Documentation is difficult to follow.,Email,Low
+most_frequent_baseline,T000605,2025-10-20,Billing,Shipping,Charged twice for subscription.,Phone,High
+most_frequent_baseline,T000754,2025-10-20,Billing,Shipping,Charged twice for subscription.,Chat,Low
+most_frequent_baseline,T000311,2025-10-21,Product,Shipping,Customer asks about product availability.,Chat,Low
+most_frequent_baseline,T000423,2025-10-21,Account,Shipping,Profile details cannot be updated.,Chat,Low
+most_frequent_baseline,T000928,2025-10-21,Billing,Shipping,Charged twice for subscription.,Web Form,Low
+most_frequent_baseline,T001006,2025-10-21,Product,Shipping,Customer requests a missing feature.,Email,High
+most_frequent_baseline,T000029,2025-10-22,Product,Shipping,Customer asks about product availability.,Chat,Medium
+most_frequent_baseline,T000277,2025-10-22,Product,Shipping,Customer asks about product availability.,Chat,Medium
+most_frequent_baseline,T001116,2025-10-22,Technical,Shipping,Background worker uses excessive memory.,Email,High
+most_frequent_baseline,T001123,2025-10-22,Account,Shipping,Account is locked after sign-in attempts.,Web Form,Medium
+most_frequent_baseline,T000695,2025-10-23,Product,Shipping,Documentation is difficult to follow.,Chat,Medium
+most_frequent_baseline,T000212,2025-10-24,Product,Shipping,Customer asks about product availability.,Chat,Medium
+most_frequent_baseline,T000377,2025-10-24,Account,Shipping,Verification code was not delivered.,Phone,High
+most_frequent_baseline,T001047,2025-10-24,Billing,Shipping,Charged twice for subscription.,Chat,Medium
+most_frequent_baseline,T001157,2025-10-24,Product,Shipping,Customer asks about product availability.,Phone,Low
+most_frequent_baseline,T000962,2025-10-25,Account,Shipping,Verification code was not delivered.,Email,Medium
+most_frequent_baseline,T000113,2025-10-26,Account,Shipping,Profile details cannot be updated.,Chat,Low
+most_frequent_baseline,T000014,2025-10-27,Technical,Shipping,Login endpoint returns an error.,Chat,High
+most_frequent_baseline,T000494,2025-10-27,Product,Shipping,Customer requests a missing feature.,Email,Low
+most_frequent_baseline,T000666,2025-10-27,Account,Shipping,Account is locked after sign-in attempts.,Social,Low
+most_frequent_baseline,T000677,2025-10-27,Product,Shipping,Mobile layout is hard to use.,Chat,High
+most_frequent_baseline,T000948,2025-10-27,Account,Shipping,Password reset link has expired.,Chat,Medium
+most_frequent_baseline,T000476,2025-10-28,Technical,Shipping,Background worker uses excessive memory.,Chat,Medium
+most_frequent_baseline,T000822,2025-10-29,Account,Shipping,Profile details cannot be updated.,Email,High
+most_frequent_baseline,T001196,2025-10-29,Technical,Shipping,Login endpoint returns an error.,Email,Low
+most_frequent_baseline,T000166,2025-10-31,Billing,Shipping,Invoice total is incorrect.,Web Form,Medium
+most_frequent_baseline,T000501,2025-11-01,Account,Shipping,Password reset link has expired.,Chat,Low
+most_frequent_baseline,T000686,2025-11-01,Product,Shipping,Mobile layout is hard to use.,Fax,Medium
+most_frequent_baseline,T001025,2025-11-01,Account,Shipping,Verification code was not delivered.,Email,Low
+most_frequent_baseline,T001094,2025-11-01,Account,Shipping,Password reset link has expired.,Phone,Medium
+most_frequent_baseline,T000145,2025-11-02,Technical,Shipping,Request times out under load.,Web Form,High
+most_frequent_baseline,T000318,2025-11-02,Account,Shipping,Verification code was not delivered.,Chat,Low
+most_frequent_baseline,T000876,2025-11-02,Product,Shipping,Customer requests a missing feature.,Email,High
+most_frequent_baseline,T000961,2025-11-02,Billing,Shipping,Invoice total is incorrect.,Email,Low
+most_frequent_baseline,T001095,2025-11-02,Billing,Shipping,Discount did not apply.,Social,High
+most_frequent_baseline,T000448,2025-11-03,Billing,Shipping,Invoice total is incorrect.,Email,High
+most_frequent_baseline,T000893,2025-11-03,Technical,Shipping,Request times out under load.,Phone,Critical
+most_frequent_baseline,T000944,2025-11-03,Product,Shipping,Customer asks about product availability.,Chat,Critical
+most_frequent_baseline,T000526,2025-11-04,Account,Shipping,Verification code was not delivered.,Email,Low
+most_frequent_baseline,T000551,2025-11-04,Billing,Shipping,Discount did not apply.,Social,Low
+most_frequent_baseline,T000789,2025-11-04,Product,Shipping,Customer requests a missing feature.,Chat,High
+most_frequent_baseline,T000997,2025-11-04,Product,Shipping,Documentation is difficult to follow.,Email,Critical
+most_frequent_baseline,T000288,2025-11-06,Billing,Shipping,Discount did not apply.,Email,Medium
+most_frequent_baseline,T000384,2025-11-07,Account,Shipping,Password reset link has expired.,Email,Medium
+most_frequent_baseline,T000514,2025-11-07,Billing,Shipping,Invoice total is incorrect.,Phone,High
+most_frequent_baseline,T000825,2025-11-07,Account,Shipping,Account is locked after sign-in attempts.,Chat,Medium
+most_frequent_baseline,T000664,2025-11-08,Billing,Shipping,Refund has not arrived.,Email,Medium
+most_frequent_baseline,T001035,2025-11-08,Technical,Shipping,Request times out under load.,Phone,Medium
+most_frequent_baseline,T000512,2025-11-09,Technical,Shipping,Application crashes during startup.,Chat,Medium
+most_frequent_baseline,T001079,2025-11-09,Account,Shipping,Password reset link has expired.,Email,Low
+most_frequent_baseline,T000103,2025-11-10,Technical,Shipping,Background worker uses excessive memory.,Chat,Medium
+most_frequent_baseline,T000520,2025-11-10,Billing,Shipping,Charged twice for subscription.,Email,Medium
+most_frequent_baseline,T000132,2025-11-11,Billing,Shipping,Discount did not apply.,Chat,High
+most_frequent_baseline,T000220,2025-11-11,Product,Shipping,Customer asks about product availability.,Chat,Medium
+most_frequent_baseline,T000230,2025-11-11,Account,Shipping,Verification code was not delivered.,Phone,Medium
+most_frequent_baseline,T000626,2025-11-11,Account,Shipping,Verification code was not delivered.,Phone,Medium
+most_frequent_baseline,T001102,2025-11-11,Account,Shipping,Password reset link has expired.,Email,High
+most_frequent_baseline,T000460,2025-11-13,Product,Shipping,Documentation is difficult to follow.,Email,Low
+most_frequent_baseline,T000481,2025-11-13,Billing,Shipping,Charged twice for subscription.,Email,Medium
+most_frequent_baseline,T000837,2025-11-14,Account,Shipping,Password reset link has expired.,Email,Low
+most_frequent_baseline,T000046,2025-11-15,Product,Shipping,Customer requests a missing feature.,Chat,Low
+most_frequent_baseline,T000497,2025-11-15,Technical,Shipping,Background worker uses excessive memory.,Chat,Critical
+most_frequent_baseline,T000080,2025-11-16,Product,Shipping,Documentation is difficult to follow.,Phone,High
+most_frequent_baseline,T000285,2025-11-17,Technical,Shipping,,Chat,Medium
+most_frequent_baseline,T000379,2025-11-17,Account,Shipping,Account is locked after sign-in attempts.,Chat,Low
+most_frequent_baseline,T000405,2025-11-17,Billing,Shipping,Discount did not apply.,Phone,High
+most_frequent_baseline,T000933,2025-11-17,Technical,Shipping,Application crashes during startup.,Email,Low
+most_frequent_baseline,T000852,2025-11-18,Account,Shipping,Profile details cannot be updated.,Email,High
+most_frequent_baseline,T000921,2025-11-18,Technical,Shipping,Login endpoint returns an error.,Email,Low
+most_frequent_baseline,T000431,2025-11-20,Billing,Shipping,Refund has not arrived.,Social,Low
+most_frequent_baseline,T000317,2025-11-21,Product,Shipping,Customer asks about product availability.,Chat,Low
+most_frequent_baseline,T000621,2025-11-21,Billing,Shipping,Discount did not apply.,Phone,Medium
+most_frequent_baseline,T000908,2025-11-21,Technical,Shipping,Background worker uses excessive memory.,Email,Medium
+most_frequent_baseline,T000930,2025-11-21,Product,Shipping,Customer requests a missing feature.,Chat,Medium
+most_frequent_baseline,T000058,2025-11-22,Technical,Shipping,Application crashes during startup.,Email,Medium
+most_frequent_baseline,T000358,2025-11-22,Billing,Shipping,Charged twice for subscription.,Web Form,Low
+most_frequent_baseline,T000622,2025-11-22,Technical,Shipping,Request times out under load.,Phone,Medium
+most_frequent_baseline,T000139,2025-11-23,Product,Shipping,Mobile layout is hard to use.,Chat,Medium
+most_frequent_baseline,T000194,2025-11-23,Billing,Shipping,Refund has not arrived.,Chat,Medium
+most_frequent_baseline,T000004,2025-11-24,Product,Shipping,Mobile layout is hard to use.,Phone,Medium
+most_frequent_baseline,T000084,2025-11-24,Billing,Shipping,Invoice total is incorrect.,Email,Low
+most_frequent_baseline,T000095,2025-11-24,Account,Shipping,Verification code was not delivered.,Web Form,Medium
+most_frequent_baseline,T000519,2025-11-24,Technical,Shipping,Application crashes during startup.,Social,High
+most_frequent_baseline,T000734,2025-11-24,Product,Shipping,Documentation is difficult to follow.,Web Form,Medium
+most_frequent_baseline,T000757,2025-11-24,Billing,Shipping,Charged twice for subscription.,Email,High
+most_frequent_baseline,T000956,2025-11-24,Account,Shipping,Password reset link has expired.,Email,Critical
+most_frequent_baseline,T000290,2025-11-25,Account,Shipping,Profile details cannot be updated.,Web Form,Medium
+most_frequent_baseline,T000593,2025-11-25,Account,Shipping,Password reset link has expired.,Chat,Low
+most_frequent_baseline,T000906,2025-11-26,Technical,Shipping,Discount did not apply.,Phone,Low
+most_frequent_baseline,T001184,2025-11-26,Technical,Shipping,Application crashes during startup.,Email,Medium
+most_frequent_baseline,T000130,2025-11-27,Billing,Shipping,Refund has not arrived.,Web Form,Medium
+most_frequent_baseline,T000169,2025-11-27,Billing,Shipping,Charged twice for subscription.,Phone,Critical
+most_frequent_baseline,T000550,2025-11-27,Billing,Shipping,Refund has not arrived.,Email,Medium
+most_frequent_baseline,T000910,2025-11-27,Technical,Shipping,Background worker uses excessive memory.,Phone,Low
+most_frequent_baseline,T000329,2025-11-28,Billing,Shipping,Invoice total is incorrect.,Phone,Medium
+most_frequent_baseline,T000352,2025-11-28,Technical,Shipping,Background worker uses excessive memory.,Phone,Low
+most_frequent_baseline,T000846,2025-11-28,Account,Shipping,Account is locked after sign-in attempts.,Email,High
+most_frequent_baseline,T000864,2025-11-28,Technical,Shipping,Background worker uses excessive memory.,Chat,Medium
+most_frequent_baseline,T000981,2025-11-28,Billing,Shipping,Discount did not apply.,Social,Medium
+most_frequent_baseline,T000239,2025-11-30,Billing,Shipping,Refund has not arrived.,Email,Medium
+most_frequent_baseline,T001128,2025-12-01,Technical,Shipping,Background worker uses excessive memory.,Email,Low
+most_frequent_baseline,T000074,2025-12-02,Technical,Shipping,Background worker uses excessive memory.,Web Form,High
+most_frequent_baseline,T000282,2025-12-02,Billing,Shipping,Charged twice for subscription.,Chat,High
+most_frequent_baseline,T000447,2025-12-02,Technical,Shipping,Application crashes during startup.,Phone,High
+most_frequent_baseline,T000453,2025-12-02,Billing,Shipping,Discount did not apply.,Phone,Low
+most_frequent_baseline,T000934,2025-12-02,Product,Shipping,Customer asks about product availability.,Phone,High
+most_frequent_baseline,T000752,2025-12-03,Technical,Shipping,Background worker uses excessive memory.,Phone,Medium
+most_frequent_baseline,T000055,2025-12-04,Technical,Shipping,Background worker uses excessive memory.,Phone,Medium
+most_frequent_baseline,T000050,2025-12-06,Account,Shipping,Password reset link has expired.,Web Form,Low
+most_frequent_baseline,T001004,2025-12-06,Product,Shipping,Customer asks about product availability.,Email,High
+most_frequent_baseline,T000382,2025-12-07,Technical,Shipping,Request times out under load.,Email,High
+most_frequent_baseline,T000399,2025-12-07,Account,Shipping,Password reset link has expired.,Email,Medium
+most_frequent_baseline,T000465,2025-12-07,Billing,Shipping,Refund has not arrived.,Chat,Critical
+most_frequent_baseline,T000863,2025-12-07,Technical,Shipping,Application crashes during startup.,Phone,Medium
+most_frequent_baseline,T000053,2025-12-08,Product,Shipping,Mobile layout is hard to use.,Chat,Medium
+most_frequent_baseline,T000735,2025-12-09,Account,Shipping,Profile details cannot be updated.,Email,Low
+most_frequent_baseline,T000915,2025-12-09,Account,Shipping,Account is locked after sign-in attempts.,Phone,High
+most_frequent_baseline,T001169,2025-12-09,Product,Shipping,Customer asks about product availability.,Email,Medium
+most_frequent_baseline,T000123,2025-12-10,Billing,Shipping,Discount did not apply.,Web Form,High
+most_frequent_baseline,T000392,2025-12-10,Billing,Shipping,Refund has not arrived.,Chat,Medium
+most_frequent_baseline,T000657,2025-12-10,Billing,Shipping,Discount did not apply.,Web Form,High
+most_frequent_baseline,T000939,2025-12-10,Billing,Shipping,Discount did not apply.,Social,Medium
+most_frequent_baseline,T000323,2025-12-11,Account,Shipping,Password reset link has expired.,Chat,High
+most_frequent_baseline,T000366,2025-12-11,Product,Shipping,Documentation is difficult to follow.,Email,Critical
+most_frequent_baseline,T000479,2025-12-11,Billing,Shipping,Invoice total is incorrect.,Web Form,High
+most_frequent_baseline,T000051,2025-12-12,Product,Shipping,Documentation is difficult to follow.,Email,Low
+most_frequent_baseline,T000057,2025-12-12,Account,Shipping,Password reset link has expired.,Chat,Low
+most_frequent_baseline,T000546,2025-12-12,Technical,Shipping,Application crashes during startup.,Chat,Low
+most_frequent_baseline,T000658,2025-12-12,Account,Shipping,Password reset link has expired.,Email,Low
+most_frequent_baseline,T000659,2025-12-12,Billing,Shipping,Charged twice for subscription.,Chat,Low
+most_frequent_baseline,T000901,2025-12-12,Billing,Shipping,Invoice total is incorrect.,Email,Medium
+most_frequent_baseline,T001200,2025-12-12,Account,Shipping,Profile details cannot be updated.,Phone,Low
+most_frequent_baseline,T000150,2025-12-13,Technical,Shipping,Login endpoint returns an error.,Web Form,Low
+most_frequent_baseline,T000070,2025-12-14,Technical,Shipping,Background worker uses excessive memory.,Email,Low
+most_frequent_baseline,T000077,2025-12-14,Product,Shipping,Mobile layout is hard to use.,Email,Medium
+most_frequent_baseline,T000090,2025-12-14,Account,Shipping,Verification code was not delivered.,Email,Medium
+most_frequent_baseline,T000333,2025-12-14,Product,Shipping,Customer requests a missing feature.,Web Form,Low
+most_frequent_baseline,T000737,2025-12-15,Technical,Shipping,Login endpoint returns an error.,Email,Low
+most_frequent_baseline,T000348,2025-12-16,Technical,Shipping,Application crashes during startup.,Email,Low
+most_frequent_baseline,T000361,2025-12-17,Product,Shipping,Mobile layout is hard to use.,Phone,Low
+most_frequent_baseline,T000525,2025-12-17,Technical,Shipping,Application crashes during startup.,Chat,Critical
+most_frequent_baseline,T001109,2025-12-17,Product,Shipping,Mobile layout is hard to use.,Phone,Medium
+most_frequent_baseline,T000060,2025-12-18,Account,Shipping,Password reset link has expired.,Email,High
+most_frequent_baseline,T000155,2025-12-18,Billing,Shipping,Refund has not arrived.,Email,Medium
+most_frequent_baseline,T000222,2025-12-18,Technical,Shipping,Background worker uses excessive memory.,Email,Medium
+most_frequent_baseline,T000668,2025-12-18,Product,Shipping,Mobile layout is hard to use.,Chat,High
+most_frequent_baseline,T000802,2025-12-18,Account,Shipping,Account is locked after sign-in attempts.,Web Form,Low
+most_frequent_baseline,T000799,2025-12-19,Account,Shipping,Account is locked after sign-in attempts.,Email,High
+most_frequent_baseline,T000960,2025-12-19,Product,Shipping,Documentation is difficult to follow.,Fax,Medium
+most_frequent_baseline,T000038,2025-12-20,Technical,Shipping,Application crashes during startup.,Chat,High
+most_frequent_baseline,T000200,2025-12-20,Product,Shipping,Mobile layout is hard to use.,Email,Low
+most_frequent_baseline,T000316,2025-12-20,Product,Shipping,Customer requests a missing feature.,Phone,Medium
+most_frequent_baseline,T000883,2025-12-20,Billing,Shipping,Invoice total is incorrect.,Chat,High
+most_frequent_baseline,T000918,2025-12-20,Product,Shipping,Documentation is difficult to follow.,Email,Medium
+most_frequent_baseline,T000975,2025-12-20,Product,Shipping,Documentation is difficult to follow.,Email,Medium
+most_frequent_baseline,T001118,2025-12-20,Technical,Shipping,Background worker uses excessive memory.,Email,Medium
+most_frequent_baseline,T000216,2025-12-21,Product,Shipping,Documentation is difficult to follow.,Email,Medium
+most_frequent_baseline,T000903,2025-12-21,Billing,Shipping,Invoice total is incorrect.,Chat,Low
+most_frequent_baseline,T000984,2025-12-21,Account,Shipping,Profile details cannot be updated.,Chat,Medium
+most_frequent_baseline,T001180,2025-12-21,Account,Shipping,Password reset link has expired.,Chat,High
+most_frequent_baseline,T000137,2025-12-22,Account,Shipping,Account is locked after sign-in attempts.,Email,Medium
+most_frequent_baseline,T000260,2025-12-22,Billing,Shipping,Discount did not apply.,Email,Medium
+most_frequent_baseline,T000444,2025-12-22,Account,Shipping,Verification code was not delivered.,Chat,High
+most_frequent_baseline,T000784,2025-12-22,Technical,Shipping,Background worker uses excessive memory.,Email,Medium
+most_frequent_baseline,T000083,2025-12-23,Technical,Shipping,Login endpoint returns an error.,Email,Critical
+most_frequent_baseline,T000564,2025-12-23,Billing,Shipping,Refund has not arrived.,Email,Medium
+most_frequent_baseline,T000078,2025-12-24,Billing,Shipping,Charged twice for subscription.,Phone,Medium
+most_frequent_baseline,T000454,2025-12-24,Account,Shipping,Profile details cannot be updated.,Web Form,Low
+most_frequent_baseline,T000823,2025-12-24,Billing,Shipping,Charged twice for subscription.,Fax,High
+most_frequent_baseline,T001163,2025-12-24,Technical,Shipping,Application crashes during startup.,Email,Medium
+most_frequent_baseline,T000105,2025-12-25,Product,Shipping,Customer requests a missing feature.,Chat,Medium
+most_frequent_baseline,T000586,2025-12-25,Billing,Shipping,Discount did not apply.,Chat,High
+most_frequent_baseline,T000829,2025-12-25,Technical,Shipping,Request times out under load.,Chat,Low
+most_frequent_baseline,T000941,2025-12-27,Technical,Shipping,Login endpoint returns an error.,Chat,High
+most_frequent_baseline,T000127,2025-12-29,Billing,Shipping,Discount did not apply.,Phone,Low
+most_frequent_baseline,T000093,2025-12-30,Account,Shipping,Profile details cannot be updated.,Phone,Medium
+most_frequent_baseline,T000214,2025-12-30,Technical,Shipping,,Phone,Medium
+most_frequent_baseline,T000988,2025-12-30,Product,Shipping,Documentation is difficult to follow.,Chat,High
+most_frequent_baseline,T000165,2025-12-31,Account,Shipping,Profile details cannot be updated.,Phone,High
+tfidf_logistic_regression,T000853,2025-10-16,Account,Technical,,Email,Medium
+tfidf_logistic_regression,T000285,2025-11-17,Technical,Billing,,Chat,Medium
+tfidf_logistic_regression,T001137,2025-11-25,Shipping,Technical,,Email,Low
+tfidf_logistic_regression,T000906,2025-11-26,Technical,Billing,Discount did not apply.,Phone,Low
