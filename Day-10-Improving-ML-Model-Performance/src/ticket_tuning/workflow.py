@@ -25,8 +25,11 @@ def run_workflow(source_path: Path, output_dir: Path) -> WorkflowResult:
         len(split.train),
         len(split.validation),
         len(split.test),
+        split.audit,
     )
-    output_paths = write_outputs(source_path, output_dir, experiment, report)
+    output_paths = write_outputs(
+        source_path, output_dir, experiment, report, split.audit
+    )
     return WorkflowResult(
         split_sizes={
             "train": len(split.train),

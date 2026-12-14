@@ -1,0 +1,15 @@
+check,value
+raw_rows,1212
+blank_ticket_id_rows,3
+repeated_ticket_id_rows,12
+duplicate_valid_records_removed,12
+missing_target_rows,23
+unrecognized_target_rows,0
+tech_alias_rows_normalized,6
+invalid_created_at_rows,4
+missing_description_rows,17
+missing_channel_rows,0
+missing_priority_rows,0
+exact_duplicate_rows,0
+retained_rows,1172
+excluded_rows,40

@@ -24,42 +24,50 @@ improves. See [`docs/day10_viva_answers.md`](docs/day10_viva_answers.md).
 
 - Added five controlled configurations against the Day 09 reference.
 - Captured train/validation macro-F1, validation balanced accuracy and
-  train-validation gap for each candidate.
-- Saved validation per-class scores and evaluated the validation-selected model
-  once on the final test period.
+  train-validation gap for each candidate, plus accuracy, weighted/micro
+  metrics, log loss, Brier score, top-2 accuracy, MCC and ROC-AUC.
+- Saved train/validation per-class scores and confusion/error evidence; evaluated
+  the validation-selected model once on the final test period.
 - Added output collision protection, tests and reproducible logs/reports.
 
 ## Tests and experiment results
 
-The 6-test suite passes with `python -m pytest -q -W error`; actual output is
+The 15-test suite passes with `python -m pytest -q -W error`; actual output is
 saved in `logs/test_results.txt`. CLI and measured candidate results are saved
 in `logs/experiment_output.txt` and `reports/`.
 
-| Candidate | Validation macro-F1 |
-|---|---:|
-| Day 09 reference | 0.990 |
-| Unweighted classes | 0.990 |
-| Stronger regularization (`C=0.1`) | 0.990 |
-| Weaker regularization (`C=10`) | 0.990 |
-| Unigrams only | 0.990 |
+| Candidate | Validation macro-F1 | Validation log loss |
+|---|---:|---:|
+| Day 09 reference | 0.990 | 0.117 |
+| Unweighted classes | 0.990 | 0.117 |
+| Stronger regularization (`C=0.1`) | 0.990 | 0.561 |
+| Weaker regularization (`C=10`) | 0.990 | 0.036 |
+| Unigrams only | 0.990 | 0.118 |
 
-No tested change improved the reference validation score, so it remains
-selected. All candidates achieved validation macro-F1 0.990 (rounded); the
-reference's one-time final test macro-F1 was 0.987. Full class-level results
-are saved in `reports/performance_report.md`.
+No variant improved classification macro-F1. `C=10` was selected because it
+tied the reference on macro-F1 and balanced accuracy while substantially
+improving validation log loss and Brier score. Its one-time final test macro-F1
+was 0.984. This is a probability-quality improvement on validation, not a
+classification-F1 improvement. Validation log loss changed from 0.117 to
+0.036 and Brier score from 0.021 to 0.009; final test log loss was 0.057.
+Full class-level and aggregate results are saved in
+`reports/performance_report.md`.
 
 ## One bug or challenge and root cause
 
-The reference model already performs strongly on this synthetic data. Small
-configuration changes may not improve validation performance, so experiment
-results are reported honestly rather than treating every tuning attempt as an
-improvement.
+The reference model already performs strongly on this synthetic data. An
+initial defensive change mapped every isolated blank description to a sentinel,
+which changed the Day 09 baseline behavior. The pipeline now keeps individual
+blank descriptions as empty vectors and uses the sentinel only when the entire
+training corpus is tokenless. Post-selection test error review found several
+errors with blank text and one high-confidence text/label disagreement; this
+is documented as a data limitation and was not used to retune on test data.
 
 ## One design decision and why
 
-Only validation performance chooses the model. The selected model is then
-refitted on train plus validation and scored once against held-out test data,
-avoiding repeated test-guided tuning.
+Validation macro-F1 is primary, followed by balanced accuracy and log loss as
+tie-breaks. The selected model is then refitted on train plus validation and
+scored once against held-out test data, avoiding test-guided tuning.
 
 ## Blocker and what I tried
 

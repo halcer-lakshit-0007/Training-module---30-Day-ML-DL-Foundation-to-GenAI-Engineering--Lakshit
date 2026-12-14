@@ -39,8 +39,9 @@ python -m ticket_tuning path/to/tickets.csv --output-dir path/to/reports
 ```
 
 The default input is the Day 01 synthetic dataset. Outputs go to `reports/`:
-the controlled experiment table, validation per-class scores, final selected
-test metrics/confusion matrix/misclassifications, and a narrative report.
+input audit, train/validation experiment table, training and validation
+per-class metrics, validation confusion/error analysis, final selected test
+metrics/confusion/error analysis, and a narrative report.
 
 ## Experiment design
 
@@ -52,10 +53,15 @@ training-only preprocessing and random seed.
 
 Train and validation macro-F1 are compared to identify possible overfit/underfit
 signals; the difference is a diagnostic rather than a formal learning curve.
-Validation macro-F1 selects the final model, with the original reference
-retained on an exact tie. Only the selected model is refitted on train plus
-validation and evaluated on test, once. Test scores are not used to select or
-retune candidates.
+Selection ranks validation macro-F1 first, balanced accuracy second, lower log
+loss third, and the original reference as the final tie-break. Only the
+selected model is refitted on train plus validation and evaluated on test,
+once. Test scores are not used to select or retune candidates.
+
+The reference retains Day 09's default TF-IDF tokenization and treats an
+individual blank description as an empty text vector. If the entire training
+corpus is tokenless, it uses a fixed sentinel to prevent an empty-vocabulary
+failure; this fallback is shared across candidates.
 
 ## Metrics and limitations
 
@@ -63,6 +69,16 @@ Macro-F1 is primary because all five categories have equal importance.
 Per-class precision, recall and F1 plus balanced accuracy expose class-level
 trade-offs. Class weights alter training loss and may increase one class's
 recall at the cost of precision elsewhere. No resampling is used.
+
+The saved aggregate tables additionally include accuracy, macro/weighted/micro
+precision-recall-F1, log loss, multiclass Brier score, top-2 accuracy, Matthews
+correlation coefficient, and macro one-vs-rest ROC-AUC when all classes are
+represented. Per-class metrics include specificity, false-positive/
+false-negative rates, and one-vs-rest AUC. If an evaluation split lacks a
+class, its AUC is left undefined rather than fabricating a score. Balanced
+accuracy averages recall for classes present in that split; support values
+make missing classes visible. The top-1 prediction is argmax probability; no
+thresholds are tuned.
 
 The generated dataset repeats category-specific ticket descriptions. High
 scores therefore do not establish generalization to real tickets. Date windows
@@ -75,10 +91,12 @@ reproducible learning experiment, not deployment evidence.
 |---|---|---|
 | Change one factor at a time | Four variants each alter only weighting, `C`, or n-gram range from the reference | `reports/experiment_table.csv` |
 | Select using validation; protect test | Validation chooses; only selected pipeline is evaluated once on test | `tests/test_experiments.py`, `reports/performance_report.md` |
-| Report class-level behavior | Validation per-class metrics for every candidate and final selected test metrics | `reports/validation_per_class.csv`, `reports/final_test_metrics.csv` |
+| Report class-level behavior | Train/validation per-class metrics for every candidate and final selected test metrics | `reports/training_per_class.csv`, `reports/validation_per_class.csv`, `reports/final_test_metrics.csv` |
 | Avoid unsupported improvement claims | Report compares every validation score against the Day 09 reference | `reports/performance_report.md` |
-| Document trade-offs | Per-class precision/recall, balanced accuracy, and feature/regularization rationale | `reports/`, experiment report |
+| Document trade-offs | Per-class precision/recall, false positive/negative rates, confusion matrices and feature/regularization rationale | `reports/`, experiment report |
 
-For this dataset, all candidates rounded to validation macro-F1 0.990, so the
-predefined tie-break retained the Day 09 reference. This is not an improvement
-claim; the unrounded scores and rationale are in the experiment table.
+For this dataset, the `C=10` variant tied the reference on validation macro-F1
+and balanced accuracy, but had lower validation log loss and Brier score. It
+was selected by the predefined probability-quality tie-break; this is not a
+macro-F1 improvement claim. The unrounded scores and rationale are in the
+experiment table.

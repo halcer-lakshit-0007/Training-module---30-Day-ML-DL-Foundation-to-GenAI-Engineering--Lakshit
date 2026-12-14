@@ -1,2 +1,10 @@
-......                                                                   [100%]
-6 passed in 1.75s
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0
+rootdir: /Users/lakshit_halcer/Desktop/task day 9/Training-module---30-Day-ML-DL-Foundation-to-GenAI-Engineering--Lakshit/Day-10-Improving-ML-Model-Performance
+configfile: pyproject.toml
+testpaths: tests
+collected 15 items
+
+tests/test_experiments.py ...............                                [100%]
+
+============================== 15 passed in 3.29s ==============================

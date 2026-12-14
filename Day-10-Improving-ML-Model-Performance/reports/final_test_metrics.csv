@@ -1,7 +1,10 @@
-model,split,class,precision,recall,f1,support,balanced_accuracy,accuracy
-day09_reference_balanced_c1_bigram,test,Account,1.000000,0.983607,0.991736,61,,
-day09_reference_balanced_c1_bigram,test,Billing,0.969231,1.000000,0.984375,63,,
-day09_reference_balanced_c1_bigram,test,Product,1.000000,1.000000,1.000000,51,,
-day09_reference_balanced_c1_bigram,test,Shipping,1.000000,0.984375,0.992126,64,,
-day09_reference_balanced_c1_bigram,test,Technical,0.968254,0.968254,0.968254,63,,
-day09_reference_balanced_c1_bigram,test,__macro__,0.987497,0.987247,0.987298,302,0.987247,0.986755
+model,split,metric_scope,class,precision,recall,f1,support,specificity,false_positive_rate,false_negative_rate,roc_auc_ovr,accuracy,balanced_accuracy,log_loss,multiclass_brier_score,top_2_accuracy,macro_roc_auc_ovr,matthews_corrcoef,macro_precision,macro_recall,macro_f1,weighted_precision,weighted_recall,weighted_f1,micro_precision,micro_recall,micro_f1
+weaker_regularization_c10,test,class,Account,1.000000,0.983607,0.991736,61,1.000000,0.000000,0.016393,0.999932,,,,,,,,,,,,,,,,
+weaker_regularization_c10,test,class,Billing,0.926471,1.000000,0.961832,63,0.979079,0.020921,0.000000,0.997144,,,,,,,,,,,,,,,,
+weaker_regularization_c10,test,class,Product,1.000000,1.000000,1.000000,51,1.000000,0.000000,0.000000,1.000000,,,,,,,,,,,,,,,,
+weaker_regularization_c10,test,class,Shipping,1.000000,0.984375,0.992126,64,1.000000,0.000000,0.015625,1.000000,,,,,,,,,,,,,,,,
+weaker_regularization_c10,test,class,Technical,1.000000,0.952381,0.975610,63,1.000000,0.000000,0.047619,0.986983,,,,,,,,,,,,,,,,
+weaker_regularization_c10,test,macro,__macro__,0.985294,0.984073,0.984261,302,,,,,,,,,,,,,,,,,,,,
+weaker_regularization_c10,test,weighted,__weighted__,0.984661,0.983444,0.983612,302,,,,,,,,,,,,,,,,,,,,
+weaker_regularization_c10,test,micro,__micro__,0.983444,0.983444,0.983444,302,,,,,,,,,,,,,,,,,,,,
+weaker_regularization_c10,test,overall,__overall__,,,,302,,,,0.996812,0.983444,0.984073,0.056736,0.018306,0.993377,0.996812,0.979514,0.985294,0.984073,0.984261,0.984661,0.983444,0.983612,0.983444,0.983444,0.983444

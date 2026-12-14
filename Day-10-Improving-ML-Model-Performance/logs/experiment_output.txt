@@ -1,9 +1,9 @@
 Splits: {'train': 690, 'validation': 180, 'test': 302}
 Validation experiments:
-day09_reference_balanced_c1_bigram: train macro-F1=0.985, validation macro-F1=0.990, balanced accuracy=0.990
-unweighted_classes: train macro-F1=0.985, validation macro-F1=0.990, balanced accuracy=0.990
-stronger_regularization_c0_1: train macro-F1=0.984, validation macro-F1=0.990, balanced accuracy=0.990
-weaker_regularization_c10: train macro-F1=0.988, validation macro-F1=0.990, balanced accuracy=0.990
-unigrams_only: train macro-F1=0.985, validation macro-F1=0.990, balanced accuracy=0.990
-Selected by validation: day09_reference_balanced_c1_bigram; one-time final test macro-F1=0.987
+day09_reference_balanced_c1_bigram: train macro-F1=0.985; validation macro-F1=0.990, accuracy=0.989, balanced accuracy=0.990, weighted-F1=0.989, log-loss=0.117, Brier=0.021, top-2=1.000, MCC=0.986, macro-ROC-AUC=1.000
+unweighted_classes: train macro-F1=0.985; validation macro-F1=0.990, accuracy=0.989, balanced accuracy=0.990, weighted-F1=0.989, log-loss=0.117, Brier=0.021, top-2=0.994, MCC=0.986, macro-ROC-AUC=1.000
+stronger_regularization_c0_1: train macro-F1=0.984; validation macro-F1=0.990, accuracy=0.989, balanced accuracy=0.990, weighted-F1=0.989, log-loss=0.561, Brier=0.231, top-2=0.989, MCC=0.986, macro-ROC-AUC=1.000
+weaker_regularization_c10: train macro-F1=0.988; validation macro-F1=0.990, accuracy=0.989, balanced accuracy=0.990, weighted-F1=0.989, log-loss=0.036, Brier=0.009, top-2=0.994, MCC=0.986, macro-ROC-AUC=1.000
+unigrams_only: train macro-F1=0.985; validation macro-F1=0.990, accuracy=0.989, balanced accuracy=0.990, weighted-F1=0.989, log-loss=0.118, Brier=0.021, top-2=1.000, MCC=0.986, macro-ROC-AUC=1.000
+Selected by validation: weaker_regularization_c10; one-time final test macro-F1=0.984, accuracy=0.983, balanced accuracy=0.984, log-loss=0.057, MCC=0.980
 Report: /Users/lakshit_halcer/Desktop/task day 9/Training-module---30-Day-ML-DL-Foundation-to-GenAI-Engineering--Lakshit/Day-10-Improving-ML-Model-Performance/reports/performance_report.md

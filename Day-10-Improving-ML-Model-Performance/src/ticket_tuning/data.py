@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import pandas as pd
@@ -26,6 +26,8 @@ class TemporalSplit:
     train: pd.DataFrame
     validation: pd.DataFrame
     test: pd.DataFrame
+    audit: pd.DataFrame = field(default_factory=pd.DataFrame)
+    raw_rows: int = 0
 
 
 def load_and_split(source_path: Path) -> TemporalSplit:
@@ -43,6 +45,7 @@ def load_and_split(source_path: Path) -> TemporalSplit:
             "Input CSV is missing required columns: " + ", ".join(missing_columns)
         )
 
+    raw_rows = len(raw)
     data = raw.copy()
     data["ticket_id"] = data["ticket_id"].str.strip()
     raw_labels = data["category"].str.strip()
@@ -61,13 +64,22 @@ def load_and_split(source_path: Path) -> TemporalSplit:
     data["priority"] = data["priority"].str.title()
 
     valid_id = data["ticket_id"].ne("")
-    duplicate_id = valid_id & data["ticket_id"].duplicated(keep="first")
-    valid = (
+    repeated_id = valid_id & data["ticket_id"].duplicated(keep="first")
+    missing_target = raw_labels.eq("")
+    unknown_target = ~missing_target & data["category"].isna()
+    invalid_date = data["created_at"].isna()
+    alias_rows = normalized_labels.isin(LABEL_ALIASES)
+    valid_candidate = (
         valid_id
-        & ~duplicate_id
         & data["category"].notna()
         & data["created_at"].notna()
     )
+    duplicate_valid = pd.Series(False, index=data.index)
+    eligible_indices = data.index[valid_candidate]
+    duplicate_valid.loc[eligible_indices] = data.loc[
+        valid_candidate, "ticket_id"
+    ].duplicated(keep="first").to_numpy()
+    valid = valid_candidate & ~duplicate_valid
     frame = data.loc[
         valid, ["ticket_id", "created_at", "category", *FEATURE_COLUMNS]
     ].sort_values(["created_at", "ticket_id"], kind="mergesort").reset_index(drop=True)
@@ -75,6 +87,25 @@ def load_and_split(source_path: Path) -> TemporalSplit:
         raise DataQualityError("No rows remain after target, ID, and date validation.")
     if frame["ticket_id"].duplicated().any():
         raise DataQualityError("Duplicate ticket IDs remain after curation.")
+    audit = pd.DataFrame([
+        {"check": "raw_rows", "value": raw_rows},
+        {"check": "blank_ticket_id_rows", "value": int((~valid_id).sum())},
+        {"check": "repeated_ticket_id_rows", "value": int(repeated_id.sum())},
+        {"check": "duplicate_valid_records_removed", "value": int(duplicate_valid.sum())},
+        {"check": "missing_target_rows", "value": int(missing_target.sum())},
+        {"check": "unrecognized_target_rows", "value": int(unknown_target.sum())},
+        {"check": "tech_alias_rows_normalized", "value": int(alias_rows.sum())},
+        {"check": "invalid_created_at_rows", "value": int(invalid_date.sum())},
+        {
+            "check": "missing_description_rows",
+            "value": int(data["description"].eq("").sum()),
+        },
+        {"check": "missing_channel_rows", "value": int(data["channel"].eq("").sum())},
+        {"check": "missing_priority_rows", "value": int(data["priority"].eq("").sum())},
+        {"check": "exact_duplicate_rows", "value": int(raw.duplicated().sum())},
+        {"check": "retained_rows", "value": len(frame)},
+        {"check": "excluded_rows", "value": raw_rows - len(frame)},
+    ])
 
     train = frame.loc[frame["created_at"] < TRAIN_END].copy()
     validation = frame.loc[
@@ -93,4 +124,4 @@ def load_and_split(source_path: Path) -> TemporalSplit:
     ids = [set(subset["ticket_id"]) for subset in splits.values()]
     if any(ids[left] & ids[right] for left in range(3) for right in range(left + 1, 3)):
         raise DataQualityError("A ticket ID occurs in more than one chronological split.")
-    return TemporalSplit(train, validation, test)
+    return TemporalSplit(train, validation, test, audit, raw_rows)
