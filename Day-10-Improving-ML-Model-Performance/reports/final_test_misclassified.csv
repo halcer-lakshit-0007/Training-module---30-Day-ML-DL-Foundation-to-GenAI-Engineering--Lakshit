@@ -1,0 +1,5 @@
+ticket_id,created_at,actual,predicted,description,channel,priority
+T000853,2025-10-16,Account,Technical,,Email,Medium
+T001137,2025-11-25,Shipping,Technical,,Email,Low
+T000906,2025-11-26,Technical,Billing,Discount did not apply.,Phone,Low
+T000214,2025-12-30,Technical,Billing,,Phone,Medium

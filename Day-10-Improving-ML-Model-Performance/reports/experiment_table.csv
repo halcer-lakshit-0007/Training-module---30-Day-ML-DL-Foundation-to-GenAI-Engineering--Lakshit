@@ -1,0 +1,6 @@
+model,changed_factor,class_weight,C,ngram_range,train_macro_f1,validation_macro_f1,validation_balanced_accuracy,train_validation_gap,rationale
+day09_reference_balanced_c1_bigram,reference,balanced,1.0,1-2,0.9853411732020406,0.99,0.99,-0.00465882679795937,"Day 09 pipeline: balanced classes, C=1, unigrams and bigrams."
+unweighted_classes,class_weight only,none,1.0,1-2,0.9853411732020406,0.99,0.99,-0.00465882679795937,Check whether class weighting helps when class counts are similar.
+stronger_regularization_c0_1,regularization C only,balanced,0.1,1-2,0.9838711992388036,0.99,0.99,-0.0061288007611963735,Lower C applies stronger regularization to test possible overfitting.
+weaker_regularization_c10,regularization C only,balanced,10.0,1-2,0.9882324884669866,0.99,0.99,-0.001767511533013355,Higher C applies weaker regularization to test possible underfitting.
+unigrams_only,text n-gram range only,balanced,1.0,1-1,0.9853411732020406,0.99,0.99,-0.00465882679795937,Remove bigrams to test whether simpler text features generalize better.

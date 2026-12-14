@@ -1,0 +1,9 @@
+Splits: {'train': 690, 'validation': 180, 'test': 302}
+Validation experiments:
+day09_reference_balanced_c1_bigram: train macro-F1=0.985, validation macro-F1=0.990, balanced accuracy=0.990
+unweighted_classes: train macro-F1=0.985, validation macro-F1=0.990, balanced accuracy=0.990
+stronger_regularization_c0_1: train macro-F1=0.984, validation macro-F1=0.990, balanced accuracy=0.990
+weaker_regularization_c10: train macro-F1=0.988, validation macro-F1=0.990, balanced accuracy=0.990
+unigrams_only: train macro-F1=0.985, validation macro-F1=0.990, balanced accuracy=0.990
+Selected by validation: day09_reference_balanced_c1_bigram; one-time final test macro-F1=0.987
+Report: /Users/lakshit_halcer/Desktop/task day 9/Training-module---30-Day-ML-DL-Foundation-to-GenAI-Engineering--Lakshit/Day-10-Improving-ML-Model-Performance/reports/performance_report.md

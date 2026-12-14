@@ -1,0 +1,7 @@
+model,split,class,precision,recall,f1,support,balanced_accuracy,accuracy
+day09_reference_balanced_c1_bigram,test,Account,1.000000,0.983607,0.991736,61,,
+day09_reference_balanced_c1_bigram,test,Billing,0.969231,1.000000,0.984375,63,,
+day09_reference_balanced_c1_bigram,test,Product,1.000000,1.000000,1.000000,51,,
+day09_reference_balanced_c1_bigram,test,Shipping,1.000000,0.984375,0.992126,64,,
+day09_reference_balanced_c1_bigram,test,Technical,0.968254,0.968254,0.968254,63,,
+day09_reference_balanced_c1_bigram,test,__macro__,0.987497,0.987247,0.987298,302,0.987247,0.986755
