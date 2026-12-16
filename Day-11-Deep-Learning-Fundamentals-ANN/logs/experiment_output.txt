@@ -1,0 +1,6 @@
+Best validation checkpoint: epoch 112; epochs run: 137
+train: accuracy=0.9853, malignant recall=0.9685, F1=0.9801, ROC-AUC=0.9986, loss=0.0475
+validation: accuracy=0.9825, malignant recall=0.9767, F1=0.9767, ROC-AUC=0.9944, loss=0.0861
+test: accuracy=0.9737, malignant recall=0.9286, F1=0.9630, ROC-AUC=0.9907, loss=0.1001
+Diagnostics: /Users/lakshit_halcer/Desktop/task day 9/Training-module---30-Day-ML-DL-Foundation-to-GenAI-Engineering--Lakshit/Day-11-Deep-Learning-Fundamentals-ANN/reports/validation_diagnostics.csv
+Report: /Users/lakshit_halcer/Desktop/task day 9/Training-module---30-Day-ML-DL-Foundation-to-GenAI-Engineering--Lakshit/Day-11-Deep-Learning-Fundamentals-ANN/reports/run_summary.md

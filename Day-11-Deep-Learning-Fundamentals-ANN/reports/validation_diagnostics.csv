@@ -1,0 +1,6 @@
+validation_row,actual_label,predicted_label,probability_malignant,prediction_confidence,is_error,diagnostic_type
+40,malignant,benign,0.05205438655315358,0.9479456134468465,True,misclassification
+363,benign,malignant,0.8234317186936864,0.8234317186936864,True,misclassification
+238,benign,benign,0.4811663206858193,0.5188336793141807,False,uncertain_correct
+469,benign,benign,0.38461193011396944,0.6153880698860306,False,uncertain_correct
+291,benign,benign,0.3724622083773222,0.6275377916226779,False,uncertain_correct

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "day11-ann-fundamentals"
+version = "1.0.0"
+description = "Day 11 - a small NumPy neural network with a leakage-aware workflow"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy==1.26.4",
+    "scikit-learn==1.5.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2"]
+
+[project.scripts]
+ann-fundamentals = "ann_fundamentals.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers"
