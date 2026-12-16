@@ -42,7 +42,18 @@ and `logs/test_results.txt`.
 | TF-IDF logistic regression | 0.990 | 0.987 |
 
 The TF-IDF logistic regression model is preferred because it substantially
-outperformed the most-frequent baseline on validation and held out test data.
+outperformed the most-frequent baseline on validation macro-F1 (0.990 vs
+0.062). The test macro-F1 of 0.987 is reported afterward as a one-time final
+estimate, not as evidence used for model selection.
+
+The post-selection test review found 4 TF-IDF errors among 302 tickets: one
+Account-to-Technical, one Shipping-to-Technical, and two Technical-to-Billing.
+Three of the four have blank descriptions; the remaining description,
+"Discount did not apply.", conflicts with the recorded Technical target.
+These patterns and their implications are in the experiment report. The text
+overlap audit also found that all 20 distinct non-empty test descriptions (298
+rows) were already present in training, so this score does not test unseen
+description templates.
 
 ## One bug or challenge and root cause
 

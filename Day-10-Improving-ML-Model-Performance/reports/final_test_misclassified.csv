@@ -1,6 +1,6 @@
 model,ticket_id,created_at,actual,predicted,predicted_probability,runner_up,runner_up_probability,description,channel,priority
-weaker_regularization_c10,T000853,2025-10-16,Account,Billing,0.4462487656565871,Technical,0.2763281724661325,,Email,Medium
-weaker_regularization_c10,T000285,2025-11-17,Technical,Billing,0.38139677104182995,Technical,0.30715032794722685,,Chat,Medium
-weaker_regularization_c10,T001137,2025-11-25,Shipping,Billing,0.39517187027259826,Technical,0.24667325799528786,,Email,Low
-weaker_regularization_c10,T000906,2025-11-26,Technical,Billing,0.9918373639340808,Technical,0.0023854281120474774,Discount did not apply.,Phone,Low
-weaker_regularization_c10,T000214,2025-12-30,Technical,Billing,0.4291731250720606,Technical,0.284997185121709,,Phone,Medium
+weaker_regularization_c10,T000853,2025-10-16,Account,Billing,0.44624876565659033,Technical,0.27632817246612973,,Email,Medium
+weaker_regularization_c10,T000285,2025-11-17,Technical,Billing,0.38139677104183106,Technical,0.30715032794722685,,Chat,Medium
+weaker_regularization_c10,T001137,2025-11-25,Shipping,Billing,0.3951718702725961,Technical,0.24667325799528964,,Email,Low
+weaker_regularization_c10,T000906,2025-11-26,Technical,Billing,0.9918373639340808,Technical,0.002385428112047515,Discount did not apply.,Phone,Low
+weaker_regularization_c10,T000214,2025-12-30,Technical,Billing,0.42917312507206196,Technical,0.28499718512170497,,Phone,Medium

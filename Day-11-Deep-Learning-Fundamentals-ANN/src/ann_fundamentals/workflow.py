@@ -89,6 +89,29 @@ def _diagnostic_rows(
     return selected
 
 
+def _validation_error_summary(
+    model: BinaryMLP,
+    splits: DatasetSplits,
+) -> Dict[str, object]:
+    probabilities = model.predict_proba(splits.X_validation)
+    predictions = (probabilities >= 0.5).astype(np.float64)
+    actual_labels = splits.y_validation
+    error_mask = predictions != actual_labels
+    pair_counts: Dict[Tuple[str, str], int] = {}
+    for actual, predicted in zip(actual_labels[error_mask], predictions[error_mask]):
+        actual_name = "malignant" if actual == 1 else "benign"
+        predicted_name = "malignant" if predicted == 1 else "benign"
+        pair = (actual_name, predicted_name)
+        pair_counts[pair] = pair_counts.get(pair, 0) + 1
+    return {
+        "samples": int(actual_labels.size),
+        "errors": int(error_mask.sum()),
+        "false_negatives": int(np.sum((actual_labels == 1) & (predictions == 0))),
+        "false_positives": int(np.sum((actual_labels == 0) & (predictions == 1))),
+        "class_pairs": pair_counts,
+    }
+
+
 def _write_csv(path: Path, rows: List[Dict[str, object]]) -> None:
     if not rows:
         raise ValueError(f"refusing to write an empty report: {path.name}")
@@ -106,6 +129,7 @@ def _summary(
     history: TrainingHistory,
     metrics: List[Dict[str, object]],
     diagnostics: List[Dict[str, object]],
+    error_summary: Dict[str, object],
 ) -> str:
     metric_lines = [
         f"| {row['split']} | {int(row['samples'])} | "
@@ -114,7 +138,45 @@ def _summary(
         f"{row['roc_auc']:.4f} | {row['binary_cross_entropy']:.4f} |"
         for row in metrics
     ]
-    error_count = sum(bool(row["is_error"]) for row in diagnostics)
+    diagnostic_lines = [
+        f"| {row['validation_row']} | {row['actual_label']} | "
+        f"{row['predicted_label']} | {row['probability_malignant']:.3f} | "
+        f"{row['prediction_confidence']:.3f} | "
+        f"{'error' if row['is_error'] else 'representative correct'} |"
+        for row in diagnostics
+    ]
+    class_pairs = error_summary["class_pairs"]
+    pair_text = "; ".join(
+        f"{actual} -> {predicted}: {count}"
+        for (actual, predicted), count in class_pairs.items()
+    )
+    error_examples = [
+        f"row {row['validation_row']}: {row['actual_label']} -> "
+        f"{row['predicted_label']} (malignant probability "
+        f"{row['probability_malignant']:.3f})"
+        for row in diagnostics
+        if row["is_error"]
+    ]
+    if error_summary["errors"]:
+        validation_error_review = (
+            f"The full validation partition had {error_summary['errors']} errors "
+            f"among {error_summary['samples']} examples: "
+            f"{error_summary['false_negatives']} false negatives "
+            f"(malignant -> benign) and {error_summary['false_positives']} "
+            f"false positives (benign -> malignant). Error pairs: {pair_text}. "
+            f"Observed cases: {'; '.join(error_examples)}. These errors occur in "
+            "opposite directions, so they do not show a single class-direction "
+            "bias; with this small count, no common feature cause is established. "
+            "Their probabilities are not near the 0.5 threshold, so they are "
+            "confident mistakes rather than borderline classifications. The "
+            "threshold was not changed based on these examples."
+        )
+    else:
+        validation_error_review = (
+            f"The full validation partition had no errors among "
+            f"{error_summary['samples']} examples. The five saved rows are "
+            "uncertain correct examples for qualitative inspection."
+        )
     return f"""# Day 11 ANN experiment report
 
 ## Dataset and split
@@ -161,8 +223,14 @@ reported alongside it rather than treated as the only objective.
 `validation_diagnostics.csv` contains five validation examples, prioritizing
 misclassifications and then uncertain correct predictions. It reports actual
 and predicted labels, predicted malignant probability, confidence, and whether
-each example was an error. {error_count} of these five selected examples were
-misclassified. This diagnostic is based only on validation data.
+each example was an error. `validation_row` is the row index in the bundled
+dataset. This table and the error review below use validation data only.
+
+| Dataset row | Actual | Predicted | Malignant probability | Confidence | Review |
+|---:|---|---|---:|---:|---|
+{chr(10).join(diagnostic_lines)}
+
+{validation_error_review}
 
 ## Reproducibility and limitations
 
@@ -212,7 +280,10 @@ def run_experiment(
 
     learning_curve = [dict(row) for row in history.epochs]
     diagnostics = _diagnostic_rows(model, splits)
-    summary = _summary(config, splits, history, metrics, diagnostics)
+    error_summary = _validation_error_summary(model, splits)
+    summary = _summary(
+        config, splits, history, metrics, diagnostics, error_summary
+    )
     output_dir.mkdir(parents=True, exist_ok=True)
     _write_csv(output_dir / "learning_curve.csv", learning_curve)
     _write_csv(output_dir / "metrics.csv", metrics)
@@ -224,6 +295,7 @@ def run_experiment(
         "history": history,
         "metrics": metrics,
         "diagnostics": diagnostics,
+        "validation_error_summary": error_summary,
         "model": model,
         "output_dir": output_dir,
     }

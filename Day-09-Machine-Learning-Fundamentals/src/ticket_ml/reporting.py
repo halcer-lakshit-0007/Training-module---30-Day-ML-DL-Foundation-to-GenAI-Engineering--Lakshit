@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
+from typing import Dict
 
 import pandas as pd
-import os
 
 from ticket_ml.data import DataQualityError, TemporalSplit
-from ticket_ml.modeling import ExperimentResult
+from ticket_ml.modeling import ExperimentResult, MODEL_NAMES
 
 OUTPUT_FILES = (
     "data_audit.csv",
@@ -19,6 +20,27 @@ OUTPUT_FILES = (
     "cross_validation.csv",
     "experiment_report.md",
 )
+
+
+def _description_overlap(split: TemporalSplit) -> Dict[str, int]:
+    train_text = split.train["description"].fillna("").astype(str).str.strip()
+    test_text = split.test["description"].fillna("").astype(str).str.strip()
+    train_values = set(train_text)
+    test_values = set(test_text)
+    nonempty_test = test_text.ne("")
+    return {
+        "distinct_train": len(train_values),
+        "distinct_test": len(test_values),
+        "distinct_test_seen": len(test_values & train_values),
+        "distinct_test_unseen": len(test_values - train_values),
+        "test_rows": len(test_text),
+        "test_rows_seen": int(test_text.isin(train_values).sum()),
+        "nonempty_test_rows": int(nonempty_test.sum()),
+        "nonempty_test_rows_seen": int(
+            test_text.loc[nonempty_test].isin(train_values - {""}).sum()
+        ),
+        "blank_test_rows": int((~nonempty_test).sum()),
+    }
 
 
 def build_report(
@@ -54,13 +76,68 @@ def build_report(
         evidence.metrics["class"].eq("__macro__")
         & evidence.metrics["split"].eq("test")
     ]
-    if test_macro.empty:
-        choice_line = "No test macro-F1 evidence is available."
+    validation_macro = evidence.metrics[
+        evidence.metrics["class"].eq("__macro__")
+        & evidence.metrics["split"].eq("validation")
+    ]
+    if validation_macro.empty:
+        choice_line = "No validation macro-F1 evidence is available for model choice."
     else:
-        preferred = test_macro.loc[test_macro["f1"].idxmax()]
+        preferred = validation_macro.loc[validation_macro["f1"].idxmax()]
+        baseline = validation_macro.loc[
+            validation_macro["model"].eq("most_frequent_baseline")
+        ]
+        preferred_test = test_macro.loc[
+            test_macro["model"].eq(preferred["model"])
+        ]
+        baseline_score = (
+            f"{baseline.iloc[0]['f1']:.3f}" if not baseline.empty else "unavailable"
+        )
+        test_score = (
+            f"{preferred_test.iloc[0]['f1']:.3f}"
+            if not preferred_test.empty
+            else "unavailable"
+        )
         choice_line = (
-            f"The evidence-based final choice is `{preferred['model']}` "
-            f"(test macro-F1={preferred['f1']:.3f})."
+            f"Chosen only on validation macro-F1: `{preferred['model']}` scored "
+            f"{preferred['f1']:.3f}, compared with {baseline_score} for the "
+            f"most-frequent baseline. Its test macro-F1 ({test_score}) is reported "
+            "after selection as a final estimate, not as selection evidence."
+        )
+    overlap = _description_overlap(split)
+    selected_errors = evidence.misclassified.loc[
+        evidence.misclassified["model"].eq(preferred["model"])
+    ] if not validation_macro.empty else evidence.misclassified.iloc[0:0]
+    if selected_errors.empty:
+        selected_error_review = (
+            f"`{preferred['model']}` had no final-test misclassifications."
+            if not validation_macro.empty
+            else "No selected-model final-test error review is available."
+        )
+    else:
+        pair_counts = selected_errors.groupby(["actual", "predicted"]).size()
+        pair_text = "; ".join(
+            f"{actual} -> {predicted}: {int(count)}"
+            for (actual, predicted), count in pair_counts.items()
+        )
+        blank_count = int(
+            selected_errors["description"]
+            .fillna("")
+            .astype(str)
+            .str.strip()
+            .eq("")
+            .sum()
+        )
+        ticket_details = "; ".join(
+            f"{row.ticket_id} ({row.actual} -> {row.predicted}; "
+            f"{'blank description' if not str(row.description).strip() else repr(row.description)})"
+            for row in selected_errors.itertuples(index=False)
+        )
+        selected_error_review = (
+            f"`{preferred['model']}` made {len(selected_errors)} errors out of "
+            f"{len(split.test)} final-test tickets. Confusions were {pair_text}. "
+            f"{blank_count} of {len(selected_errors)} errors had blank descriptions. "
+            f"Examples: {ticket_details}."
         )
     return f"""# Day 09 — Machine Learning Fundamentals
 
@@ -126,22 +203,43 @@ accuracy avoids rewarding success only on more frequent categories.
 `confusion_matrices.csv` contains all actual/predicted class combinations for
 the validation and test periods. `misclassified_examples.csv` contains final-test
 examples that each model predicted incorrectly, with ticket ID, actual category,
-predicted category, description, channel, and priority. Inspect false positives
-and false negatives before choosing a model.
+predicted category, description, channel, and priority.
 
 ## Model choice
 
-{choice_line} Choose the model with a consistently higher validation and test macro-F1 relative
-to the naïve baseline, with no test-set tuning. The result should be reported
-as evidence for this generated dataset only. If the majority baseline and stronger
-model differ in per-class recall, account for which routing errors are more costly.
+{choice_line}
+
+## Final-test error review (post-selection)
+
+{selected_error_review}
+
+This is a post-hoc description of the one-time test evaluation; it did not
+inform model choice or tuning. Empty descriptions provide no text signal. The
+non-empty `T000906` description ("Discount did not apply.") points toward a
+different category than its recorded Technical label; this is a text/category
+disagreement in the source example, not evidence to relabel test data.
+
+## Description-overlap audit
+
+Exact stripped description strings were compared between the chronological
+training and test partitions. There were {overlap['distinct_train']} distinct
+training strings and {overlap['distinct_test']} distinct test strings;
+{overlap['distinct_test_seen']} of {overlap['distinct_test']} test strings also
+occurred in training ({overlap['distinct_test_unseen']} unseen). Among non-empty
+test descriptions, {overlap['nonempty_test_rows_seen']} of
+{overlap['nonempty_test_rows']} ticket rows reused a training description;
+{overlap['blank_test_rows']} test rows had blank descriptions. This temporal
+split therefore does not measure performance on unseen description templates.
+A grouped-by-description split would be needed to estimate that separately;
+the prescribed chronological split is retained here.
 
 ## Limitations
 
 The Day 01 generator repeats category-specific description templates. Duplicate
 text can therefore make even a simple text model look unusually strong. The
-dataset is suitable for a controlled baseline exercise, not a claim of
-production generalization. Fixed cutoffs are specific to this 2025 sample.
+overlap audit above quantifies this limitation. The dataset is suitable for a
+controlled baseline exercise, not a claim of production generalization. Fixed
+cutoffs are specific to this 2025 sample.
 """
 
 

@@ -4,7 +4,11 @@ import pytest
 from ann_fundamentals.config import TrainingConfig
 from ann_fundamentals.data import prepare_data
 from ann_fundamentals.model import BinaryMLP
-from ann_fundamentals.workflow import _classification_metrics, _diagnostic_rows
+from ann_fundamentals.workflow import (
+    _classification_metrics,
+    _diagnostic_rows,
+    run_experiment,
+)
 
 
 def test_forward_pass_preserves_expected_shapes_and_probability_bounds():
@@ -215,3 +219,16 @@ def test_diagnostics_return_five_validation_errors_or_representative_rows():
     assert len(diagnostics) == 5
     assert all("is_error" in row for row in diagnostics)
     assert all(0.0 < row["probability_malignant"] < 1.0 for row in diagnostics)
+
+
+def test_experiment_report_inspects_validation_error_directions(tmp_path):
+    run_experiment(tmp_path)
+    report = (tmp_path / "run_summary.md").read_text(encoding="utf-8").lower()
+
+    assert "2 errors among 114 examples" in report
+    assert "1 false negatives (malignant -> benign)" in report
+    assert "1 false positives (benign -> malignant)" in report
+    assert "row 40: malignant -> benign (malignant probability 0.052)" in report
+    assert "row 363: benign -> malignant (malignant probability 0.823)" in report
+    assert "no common feature cause is established" in report
+    assert "threshold was not changed" in report

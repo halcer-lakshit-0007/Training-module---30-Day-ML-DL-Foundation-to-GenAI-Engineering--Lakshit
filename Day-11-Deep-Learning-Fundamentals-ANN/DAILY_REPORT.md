@@ -50,6 +50,10 @@ Validation selected the checkpoint at epoch 112; early stopping ended training
 after 137 epochs. Five validation examples are saved, including two
 misclassifications and three uncertain correct predictions. The test metrics
 were computed once after restoring the validation-selected checkpoint.
+The validation errors were one malignant-to-benign false negative (row 40,
+probability 0.052) and one benign-to-malignant false positive (row 363,
+probability 0.823). They occur in opposite directions, and this small set does
+not establish a common feature cause; no threshold was tuned from the test set.
 
 ## One bug or challenge and root cause
 

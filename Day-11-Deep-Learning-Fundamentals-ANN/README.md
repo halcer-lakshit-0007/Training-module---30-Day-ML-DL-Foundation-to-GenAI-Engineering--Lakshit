@@ -109,4 +109,4 @@ Training results can vary slightly with numerical libraries and hardware.
 | Train and validation metrics | `reports/metrics.csv` and `reports/learning_curve.csv` |
 | Leakage-aware preprocessing | `prepare_data` fits scaling on training rows; unit test checks fitted mean |
 | Reproducibility | Fixed seed, dependency pins, configuration in `reports/run_summary.md` |
-| Error/representative examples | Five validation cases in `reports/validation_diagnostics.csv` |
+| Error/representative examples | Five validation cases plus false-negative/false-positive counts, class directions, and findings in `reports/run_summary.md` |

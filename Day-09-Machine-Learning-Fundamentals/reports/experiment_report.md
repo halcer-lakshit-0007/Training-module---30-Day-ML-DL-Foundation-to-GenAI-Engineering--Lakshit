@@ -75,19 +75,40 @@ accuracy avoids rewarding success only on more frequent categories.
 `confusion_matrices.csv` contains all actual/predicted class combinations for
 the validation and test periods. `misclassified_examples.csv` contains final-test
 examples that each model predicted incorrectly, with ticket ID, actual category,
-predicted category, description, channel, and priority. Inspect false positives
-and false negatives before choosing a model.
+predicted category, description, channel, and priority.
 
 ## Model choice
 
-The evidence-based final choice is `tfidf_logistic_regression` (test macro-F1=0.987). Choose the model with a consistently higher validation and test macro-F1 relative
-to the naïve baseline, with no test-set tuning. The result should be reported
-as evidence for this generated dataset only. If the majority baseline and stronger
-model differ in per-class recall, account for which routing errors are more costly.
+Chosen only on validation macro-F1: `tfidf_logistic_regression` scored 0.990, compared with 0.062 for the most-frequent baseline. Its test macro-F1 (0.987) is reported after selection as a final estimate, not as selection evidence.
+
+## Final-test error review (post-selection)
+
+`tfidf_logistic_regression` made 4 errors out of 302 final-test tickets. Confusions were Account -> Technical: 1; Shipping -> Technical: 1; Technical -> Billing: 2. 3 of 4 errors had blank descriptions. Examples: T000853 (Account -> Technical; blank description); T000285 (Technical -> Billing; blank description); T001137 (Shipping -> Technical; blank description); T000906 (Technical -> Billing; 'Discount did not apply.').
+
+This is a post-hoc description of the one-time test evaluation; it did not
+inform model choice or tuning. Empty descriptions provide no text signal. The
+non-empty `T000906` description ("Discount did not apply.") points toward a
+different category than its recorded Technical label; this is a text/category
+disagreement in the source example, not evidence to relabel test data.
+
+## Description-overlap audit
+
+Exact stripped description strings were compared between the chronological
+training and test partitions. There were 21 distinct
+training strings and 21 distinct test strings;
+21 of 21 test strings also
+occurred in training (0 unseen). Among non-empty
+test descriptions, 298 of
+298 ticket rows reused a training description;
+4 test rows had blank descriptions. This temporal
+split therefore does not measure performance on unseen description templates.
+A grouped-by-description split would be needed to estimate that separately;
+the prescribed chronological split is retained here.
 
 ## Limitations
 
 The Day 01 generator repeats category-specific description templates. Duplicate
 text can therefore make even a simple text model look unusually strong. The
-dataset is suitable for a controlled baseline exercise, not a claim of
-production generalization. Fixed cutoffs are specific to this 2025 sample.
+overlap audit above quantifies this limitation. The dataset is suitable for a
+controlled baseline exercise, not a claim of production generalization. Fixed
+cutoffs are specific to this 2025 sample.

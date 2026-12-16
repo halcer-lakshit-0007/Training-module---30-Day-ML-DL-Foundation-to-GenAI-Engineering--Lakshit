@@ -45,8 +45,18 @@ reported alongside it rather than treated as the only objective.
 `validation_diagnostics.csv` contains five validation examples, prioritizing
 misclassifications and then uncertain correct predictions. It reports actual
 and predicted labels, predicted malignant probability, confidence, and whether
-each example was an error. 2 of these five selected examples were
-misclassified. This diagnostic is based only on validation data.
+each example was an error. `validation_row` is the row index in the bundled
+dataset. This table and the error review below use validation data only.
+
+| Dataset row | Actual | Predicted | Malignant probability | Confidence | Review |
+|---:|---|---|---:|---:|---|
+| 40 | malignant | benign | 0.052 | 0.948 | error |
+| 363 | benign | malignant | 0.823 | 0.823 | error |
+| 238 | benign | benign | 0.481 | 0.519 | representative correct |
+| 469 | benign | benign | 0.385 | 0.615 | representative correct |
+| 291 | benign | benign | 0.372 | 0.628 | representative correct |
+
+The full validation partition had 2 errors among 114 examples: 1 false negatives (malignant -> benign) and 1 false positives (benign -> malignant). Error pairs: malignant -> benign: 1; benign -> malignant: 1. Observed cases: row 40: malignant -> benign (malignant probability 0.052); row 363: benign -> malignant (malignant probability 0.823). These errors occur in opposite directions, so they do not show a single class-direction bias; with this small count, no common feature cause is established. Their probabilities are not near the 0.5 threshold, so they are confident mistakes rather than borderline classifications. The threshold was not changed based on these examples.
 
 ## Reproducibility and limitations
 

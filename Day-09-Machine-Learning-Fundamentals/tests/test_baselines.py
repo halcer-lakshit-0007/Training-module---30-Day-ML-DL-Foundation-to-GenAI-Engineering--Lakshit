@@ -27,6 +27,14 @@ def test_real_split_and_models(synthetic_tickets: Path, tmp_path: Path) -> None:
     assert "test split is not used" in report
     assert "tfidf_logistic_regression" in report
     assert "cross-validation" in report.lower()
+    normalized = " ".join(report.split()).lower()
+    assert "chosen only on validation macro-f1" in normalized
+    assert "4 errors out of 302 final-test tickets" in normalized
+    assert "3 of 4 errors had blank descriptions" in normalized
+    assert "account -> technical: 1" in normalized
+    assert "technical -> billing: 2" in normalized
+    assert "298 of 298 ticket rows reused a training description" in normalized
+    assert "0 unseen" in normalized
     assert (tmp_path / "reports" / "cross_validation.csv").exists()
 
 

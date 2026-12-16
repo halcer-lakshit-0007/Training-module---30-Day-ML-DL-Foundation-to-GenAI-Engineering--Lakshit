@@ -1,6 +1,6 @@
 model,ticket_id,created_at,actual,predicted,predicted_probability,runner_up,runner_up_probability,description,channel,priority
-day09_reference_balanced_c1_bigram,T001066,2025-08-14,Billing,Technical,0.29495560291548656,Billing,0.21410825599427405,,Email,Medium
-day09_reference_balanced_c1_bigram,T000356,2025-09-26,Technical,Billing,0.2682153100956017,Technical,0.20454761956447287,,Chat,Low
+day09_reference_balanced_c1_bigram,T001066,2025-08-14,Billing,Technical,0.29495560291548517,Billing,0.21410825599427402,,Email,Medium
+day09_reference_balanced_c1_bigram,T000356,2025-09-26,Technical,Billing,0.26821531009560334,Technical,0.2045476195644724,,Chat,Low
 unweighted_classes,T001066,2025-08-14,Billing,Technical,0.2896756091451101,Billing,0.2109259137743648,,Email,Medium
 unweighted_classes,T000356,2025-09-26,Technical,Billing,0.2615587872622954,Shipping,0.21185133696339786,,Chat,Low
 stronger_regularization_c0_1,T001066,2025-08-14,Billing,Technical,0.24774031753652967,Account,0.2133845218862746,,Email,Medium
