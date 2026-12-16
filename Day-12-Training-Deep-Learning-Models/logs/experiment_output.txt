@@ -1,0 +1,9 @@
+Splits: {'train': 341, 'validation': 114, 'test': 114}
+Mean validation results (three seeds each):
+sgd_reference_lr_0_03: validation BCE=0.0848 +/- 0.0082, malignant recall=0.9767 +/- 0.0000
+momentum_sgd_lr_0_03: validation BCE=0.0846 +/- 0.0122, malignant recall=0.9767 +/- 0.0000
+adam_lr_0_03: validation BCE=0.0761 +/- 0.0063, malignant recall=0.9690 +/- 0.0134
+sgd_lower_lr_0_01: validation BCE=0.0941 +/- 0.0089, malignant recall=0.9690 +/- 0.0134
+sgd_higher_lr_0_1: validation BCE=0.0833 +/- 0.0087, malignant recall=0.9767 +/- 0.0000
+Selected by validation: adam_lr_0_03; one-time test accuracy=0.9825, malignant recall=0.9524, loss=0.0633
+Report: /Users/lakshit_halcer/Desktop/task day 9/Training-module---30-Day-ML-DL-Foundation-to-GenAI-Engineering--Lakshit/Day-12-Training-Deep-Learning-Models/reports/run_report.md

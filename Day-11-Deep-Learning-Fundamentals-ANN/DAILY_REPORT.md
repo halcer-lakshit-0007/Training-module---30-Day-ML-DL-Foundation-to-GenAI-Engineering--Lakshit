@@ -25,6 +25,8 @@ binary cross-entropy, and the difference between a batch and an epoch. See
 
 - Built a 30 → 16 → 1 NumPy network with ReLU, sigmoid, binary cross-entropy,
   explicit backpropagation, and mini-batch SGD.
+- Kept SGD as the Day 11 default while adding tested momentum-SGD and Adam
+  optimizer options for controlled follow-up experiments.
 - Used stratified train/validation/test partitions and fit `StandardScaler`
   only on training examples.
 - Added validation-loss early stopping with restoration of the best

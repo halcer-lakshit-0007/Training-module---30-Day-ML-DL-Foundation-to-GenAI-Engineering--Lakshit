@@ -1,0 +1,3 @@
+dataset_row,actual,day11_prediction,day11_malignant_probability,day12_prediction,day12_malignant_probability,day12_review
+40,malignant,benign,0.052,benign,0.058286223002299714,still misclassified
+363,benign,malignant,0.823,malignant,0.8156077902447569,still misclassified

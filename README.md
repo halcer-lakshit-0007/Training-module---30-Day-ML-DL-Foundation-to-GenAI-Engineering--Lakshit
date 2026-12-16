@@ -15,3 +15,4 @@ Consolidated repository for the HALCER 30-day training programme. Each day lives
 | 09 | Machine Learning Fundamentals | [Day-09-Machine-Learning-Fundamentals](Day-09-Machine-Learning-Fundamentals/) |
 | 10 | Improving ML Model Performance | [Day-10-Improving-ML-Model-Performance](Day-10-Improving-ML-Model-Performance/) |
 | 11 | Deep Learning Fundamentals & ANN | [Day-11-Deep-Learning-Fundamentals-ANN](Day-11-Deep-Learning-Fundamentals-ANN/) |
+| 12 | Training Deep Learning Models | [Day-12-Training-Deep-Learning-Models](Day-12-Training-Deep-Learning-Models/) |

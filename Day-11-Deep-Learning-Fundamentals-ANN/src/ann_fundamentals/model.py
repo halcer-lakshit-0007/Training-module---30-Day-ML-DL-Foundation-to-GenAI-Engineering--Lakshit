@@ -112,6 +112,11 @@ class BinaryMLP:
         epochs_without_improvement = 0
         epoch_rows: List[Dict[str, float]] = []
         stopped_early = False
+        parameters = (self.W1, self.b1, self.W2, self.b2)
+        velocities = tuple(np.zeros_like(value) for value in parameters)
+        first_moments = tuple(np.zeros_like(value) for value in parameters)
+        second_moments = tuple(np.zeros_like(value) for value in parameters)
+        optimizer_step = 0
 
         for epoch in range(1, config.max_epochs + 1):
             permutation = rng.permutation(X_train.shape[0])
@@ -133,11 +138,38 @@ class BinaryMLP:
                 hidden_gradient[hidden_linear <= 0.0] = 0.0
                 W1_gradient = batch_features.T @ hidden_gradient
                 b1_gradient = hidden_gradient.sum(axis=0)
-
-                self.W2 -= config.learning_rate * W2_gradient
-                self.b2 -= config.learning_rate * b2_gradient
-                self.W1 -= config.learning_rate * W1_gradient
-                self.b1 -= config.learning_rate * b1_gradient
+                gradients = (
+                    W1_gradient,
+                    b1_gradient,
+                    W2_gradient,
+                    b2_gradient,
+                )
+                if config.optimizer == "sgd":
+                    updates = gradients
+                elif config.optimizer == "momentum":
+                    for velocity, gradient in zip(velocities, gradients):
+                        velocity *= config.momentum
+                        velocity += gradient
+                    updates = velocities
+                else:
+                    optimizer_step += 1
+                    for first, second, gradient in zip(
+                        first_moments, second_moments, gradients
+                    ):
+                        first *= config.beta1
+                        first += (1.0 - config.beta1) * gradient
+                        second *= config.beta2
+                        second += (1.0 - config.beta2) * np.square(gradient)
+                    updates = tuple(
+                        (first / (1.0 - config.beta1 ** optimizer_step))
+                        / (
+                            np.sqrt(second / (1.0 - config.beta2 ** optimizer_step))
+                            + config.epsilon
+                        )
+                        for first, second in zip(first_moments, second_moments)
+                    )
+                for parameter, update in zip(parameters, updates):
+                    parameter -= config.learning_rate * update
 
             train_logits = self._forward(X_train)[2]
             validation_logits = self._forward(X_validation)[2]

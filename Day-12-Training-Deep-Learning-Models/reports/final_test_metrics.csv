@@ -1,0 +1,2 @@
+experiment,optimizer,learning_rate,seed,split,samples,true_negative,false_positive,false_negative,true_positive,accuracy,precision_malignant,recall_malignant,f1_malignant,roc_auc,binary_cross_entropy
+adam_lr_0_03,adam,0.03,42,test,114,72,0,2,40,0.9824561403508771,1.0,0.9523809523809523,0.975609756097561,0.9966931216931216,0.06331360787792041

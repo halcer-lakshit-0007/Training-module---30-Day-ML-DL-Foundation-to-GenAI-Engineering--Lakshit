@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "day12-training-experiments"
+version = "1.0.0"
+description = "Day 12 - repeated, controlled training experiments for the Day 11 ANN"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "scikit-learn==1.5.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2"]
+
+[project.scripts]
+ann-training-experiments = "day12_training.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "../Day-11-Deep-Learning-Fundamentals-ANN/src"]
+addopts = "-ra --strict-markers"

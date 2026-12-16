@@ -51,6 +51,40 @@ def test_loss_is_stable_for_extreme_logits():
     assert loss > 900.0
 
 
+@pytest.mark.parametrize("optimizer", ["sgd", "momentum", "adam"])
+def test_supported_optimizers_make_finite_deterministic_updates(optimizer):
+    features = np.array([[-1.0, 0.5], [0.2, -0.3], [0.8, 1.1], [1.0, -0.8]])
+    labels = np.array([0.0, 0.0, 1.0, 1.0])
+    config = TrainingConfig(
+        seed=17,
+        hidden_units=4,
+        learning_rate=0.01,
+        optimizer=optimizer,
+        batch_size=2,
+        max_epochs=5,
+        patience=5,
+    )
+    models = [BinaryMLP(2, 4, seed=17) for _ in range(2)]
+
+    for model in models:
+        model.fit(features, labels, features, labels, config)
+
+    np.testing.assert_array_equal(models[0].W1, models[1].W1)
+    np.testing.assert_array_equal(models[0].W2, models[1].W2)
+    assert np.isfinite(models[0].predict_proba(features)).all()
+
+
+def test_training_config_rejects_unknown_optimizer_and_invalid_moments():
+    with pytest.raises(ValueError, match="optimizer"):
+        TrainingConfig(optimizer="rmsprop")
+    with pytest.raises(ValueError, match="beta1"):
+        TrainingConfig(beta1=1.0)
+    with pytest.raises(ValueError, match="epsilon"):
+        TrainingConfig(epsilon=0.0)
+    with pytest.raises(ValueError, match="min_delta"):
+        TrainingConfig(min_delta=float("nan"))
+
+
 def test_training_is_reproducible_and_restores_best_validation_checkpoint():
     features = np.array(
         [[-2.0, -1.0], [-1.0, -2.0], [-1.0, 0.0],
@@ -73,8 +107,11 @@ def test_training_is_reproducible_and_restores_best_validation_checkpoint():
         for model in models
     ]
 
-    np.testing.assert_array_equal(models[0].W1, models[1].W1)
-    np.testing.assert_array_equal(models[0].W2, models[1].W2)
+    for parameter_name in ("W1", "b1", "W2", "b2"):
+        first = getattr(models[0], parameter_name)
+        second = getattr(models[1], parameter_name)
+        np.testing.assert_array_equal(first, second)
+        assert np.isfinite(first).all()
     assert histories[0].epochs == histories[1].epochs
     assert histories[0].best_epoch >= 1
     best_validation_loss = min(
