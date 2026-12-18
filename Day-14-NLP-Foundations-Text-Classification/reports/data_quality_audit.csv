@@ -1,0 +1,14 @@
+check,value
+raw_rows,1212
+blank_ticket_id_rows,3
+duplicate_ticket_id_rows_removed,12
+missing_target_rows,23
+unrecognized_target_rows,0
+tech_alias_rows_normalized,6
+invalid_created_at_rows,4
+retained_rows,1172
+class_count_account,243
+class_count_billing,236
+class_count_product,203
+class_count_shipping,249
+class_count_technical,241

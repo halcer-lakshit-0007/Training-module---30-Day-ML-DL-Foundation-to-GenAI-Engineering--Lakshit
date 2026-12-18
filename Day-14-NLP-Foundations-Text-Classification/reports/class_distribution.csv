@@ -1,0 +1,16 @@
+scope,category,ticket_count
+train,Shipping,152
+train,Account,146
+train,Billing,137
+train,Technical,133
+train,Product,122
+validation,Technical,45
+validation,Billing,36
+validation,Account,36
+validation,Shipping,33
+validation,Product,30
+test,Shipping,64
+test,Billing,63
+test,Technical,63
+test,Account,61
+test,Product,51

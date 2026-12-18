@@ -17,3 +17,4 @@ Consolidated repository for the HALCER 30-day training programme. Each day lives
 | 11 | Deep Learning Fundamentals & ANN | [Day-11-Deep-Learning-Fundamentals-ANN](Day-11-Deep-Learning-Fundamentals-ANN/) |
 | 12 | Training Deep Learning Models | [Day-12-Training-Deep-Learning-Models](Day-12-Training-Deep-Learning-Models/) |
 | 13 | ANN Project, Pretraining & Transfer Learning | [Day-13-ANN-Pretraining-Transfer-Learning](Day-13-ANN-Pretraining-Transfer-Learning/) |
+| 14 | NLP Foundations & Text Classification | [Day-14-NLP-Foundations-Text-Classification](Day-14-NLP-Foundations-Text-Classification/) |

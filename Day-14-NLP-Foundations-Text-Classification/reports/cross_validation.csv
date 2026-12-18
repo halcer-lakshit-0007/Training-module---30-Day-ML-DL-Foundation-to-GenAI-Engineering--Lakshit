@@ -1,0 +1,5 @@
+model,folds,mean_macro_f1,std_macro_f1
+most_frequent_baseline,5,0.072206,0.000952
+bow_unigram_logistic,5,0.986900,0.005371
+tfidf_unigram_logistic,5,0.980983,0.009775
+tfidf_unigram_bigram_logistic,5,0.980983,0.009775

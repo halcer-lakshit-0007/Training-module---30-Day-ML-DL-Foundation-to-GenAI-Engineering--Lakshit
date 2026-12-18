@@ -1,0 +1,8 @@
+Read 1212; retained 1172; splits={'train': 690, 'validation': 180, 'test': 302}
+most_frequent_baseline validation: macro-F1=0.062, precision=0.037, recall=0.200
+bow_unigram_logistic validation: macro-F1=0.995, precision=0.995, recall=0.996
+tfidf_unigram_logistic validation: macro-F1=0.995, precision=0.996, recall=0.994
+tfidf_unigram_bigram_logistic validation: macro-F1=0.995, precision=0.996, recall=0.994
+bow_unigram_logistic test: macro-F1=0.984, precision=0.985, recall=0.984
+Selected on validation macro-F1: bow_unigram_logistic
+Report: /Users/lakshit_halcer/Desktop/task day 9/Training-module---30-Day-ML-DL-Foundation-to-GenAI-Engineering--Lakshit/Day-14-NLP-Foundations-Text-Classification/reports/experiment_report.md

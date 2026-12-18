@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0
+rootdir: /Users/lakshit_halcer/Desktop/task day 9/Training-module---30-Day-ML-DL-Foundation-to-GenAI-Engineering--Lakshit/Day-14-NLP-Foundations-Text-Classification
+configfile: pyproject.toml
+testpaths: tests
+collected 6 items
+
+tests/test_nlp.py ......                                                 [100%]
+
+============================== 6 passed in 1.91s ===============================

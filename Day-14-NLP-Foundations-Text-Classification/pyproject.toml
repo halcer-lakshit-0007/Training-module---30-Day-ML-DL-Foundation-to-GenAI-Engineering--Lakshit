@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "day14-nlp-text-classification"
+version = "1.0.0"
+description = "Day 14 - leakage-aware classical NLP baselines for support tickets"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "pandas==2.2.3",
+    "scikit-learn==1.5.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2"]
+
+[project.scripts]
+ticket-nlp = "day14_nlp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [
+    "src",
+    "../Day-09-Machine-Learning-Fundamentals/src",
+]
+addopts = "-ra --strict-markers"
