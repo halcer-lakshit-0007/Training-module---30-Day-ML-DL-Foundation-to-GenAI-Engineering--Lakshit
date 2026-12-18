@@ -1,0 +1,5 @@
+Transfer strategies (mean over three seeds):
+scratch: val BCE=0.0062 +/- 0.0008, test accuracy=1.0000 +/- 0.0000, test recall(8)=1.0000 +/- 0.0000
+frozen_features: val BCE=0.2893 +/- 0.1461, test accuracy=0.9545 +/- 0.0197, test recall(8)=0.9380 +/- 0.0484
+fine_tuning: val BCE=0.0105 +/- 0.0060, test accuracy=1.0000 +/- 0.0000, test recall(8)=1.0000 +/- 0.0000
+Report: /Users/lakshit_halcer/Desktop/task day 9/Training-module---30-Day-ML-DL-Foundation-to-GenAI-Engineering--Lakshit/Day-13-ANN-Pretraining-Transfer-Learning/reports/run_report.md

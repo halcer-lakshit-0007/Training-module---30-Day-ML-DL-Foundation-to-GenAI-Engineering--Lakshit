@@ -138,6 +138,9 @@ class BinaryMLP:
                 hidden_gradient[hidden_linear <= 0.0] = 0.0
                 W1_gradient = batch_features.T @ hidden_gradient
                 b1_gradient = hidden_gradient.sum(axis=0)
+                if not config.train_hidden_layer:
+                    W1_gradient.fill(0.0)
+                    b1_gradient.fill(0.0)
                 gradients = (
                     W1_gradient,
                     b1_gradient,

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "day13-ann-transfer-learning"
+version = "1.0.0"
+description = "Day 13 - a controlled, local ANN transfer-learning demonstration"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    "scikit-learn==1.5.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2"]
+
+[project.scripts]
+ann-transfer-experiment = "day13_transfer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "../Day-11-Deep-Learning-Fundamentals-ANN/src"]
+addopts = "-ra --strict-markers"

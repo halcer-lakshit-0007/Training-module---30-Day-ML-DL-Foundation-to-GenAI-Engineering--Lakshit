@@ -82,7 +82,9 @@ Mini-batch stochastic gradient descent uses seed 42, learning rate 0.03,
 batch size 32, and at most 250 epochs. Early stopping monitors validation
 binary cross-entropy (patience 25) and restores the best validation checkpoint.
 The shared ANN implementation also supports momentum SGD and Adam; plain SGD
-remains the default for this Day 11 baseline.
+remains the default for this Day 11 baseline. `TrainingConfig` can freeze the
+hidden layer while fitting a new output layer (`train_hidden_layer=False`),
+as used by the Day 13 feature-extraction exercise.
 The exact run, scores, learning curves, and at least five validation diagnostic
 examples are summarized in `reports/`.
 

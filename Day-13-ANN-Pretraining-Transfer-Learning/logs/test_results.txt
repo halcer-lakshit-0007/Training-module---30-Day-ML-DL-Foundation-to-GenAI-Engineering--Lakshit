@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0
+rootdir: /Users/lakshit_halcer/Desktop/task day 9/Training-module---30-Day-ML-DL-Foundation-to-GenAI-Engineering--Lakshit/Day-11-Deep-Learning-Fundamentals-ANN
+configfile: pyproject.toml
+collected 28 items
+
+../Day-11-Deep-Learning-Fundamentals-ANN/tests/test_ann_fundamentals.py . [  3%]
+..............                                                           [ 53%]
+../Day-11-Deep-Learning-Fundamentals-ANN/test_experiments.py ........    [ 82%]
+../Day-11-Deep-Learning-Fundamentals-ANN/test_transfer.py .....          [100%]
+
+============================== 28 passed in 2.73s ==============================

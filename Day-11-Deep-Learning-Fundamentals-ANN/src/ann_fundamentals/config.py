@@ -16,6 +16,7 @@ class TrainingConfig:
     beta1: float = 0.9
     beta2: float = 0.999
     epsilon: float = 1e-8
+    train_hidden_layer: bool = True
     batch_size: int = 32
     max_epochs: int = 250
     patience: int = 25
@@ -44,6 +45,8 @@ class TrainingConfig:
             raise ValueError("beta2 must be in [0, 1)")
         if not math.isfinite(self.epsilon) or self.epsilon <= 0.0:
             raise ValueError("epsilon must be positive")
+        if not isinstance(self.train_hidden_layer, bool):
+            raise ValueError("train_hidden_layer must be a boolean")
         if self.batch_size < 1:
             raise ValueError("batch_size must be positive")
         if self.max_epochs < 1:

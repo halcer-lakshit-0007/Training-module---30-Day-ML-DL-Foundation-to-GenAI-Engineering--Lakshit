@@ -83,6 +83,8 @@ def test_training_config_rejects_unknown_optimizer_and_invalid_moments():
         TrainingConfig(epsilon=0.0)
     with pytest.raises(ValueError, match="min_delta"):
         TrainingConfig(min_delta=float("nan"))
+    with pytest.raises(ValueError, match="train_hidden_layer"):
+        TrainingConfig(train_hidden_layer=1)
 
 
 def test_training_is_reproducible_and_restores_best_validation_checkpoint():
@@ -121,6 +123,29 @@ def test_training_is_reproducible_and_restores_best_validation_checkpoint():
         labels, models[0]._forward(features)[2]
     )
     assert restored_loss == pytest.approx(best_validation_loss)
+
+
+def test_frozen_hidden_layer_does_not_change_during_fit():
+    features = np.array([[-1.0, 0.5], [0.2, -0.3], [0.8, 1.1], [1.0, -0.8]])
+    labels = np.array([0.0, 0.0, 1.0, 1.0])
+    model = BinaryMLP(2, 4, seed=17)
+    original_hidden = (model.W1.copy(), model.b1.copy())
+    original_output = (model.W2.copy(), model.b2.copy())
+    config = TrainingConfig(
+        seed=17,
+        learning_rate=0.01,
+        train_hidden_layer=False,
+        batch_size=2,
+        max_epochs=5,
+        patience=5,
+    )
+
+    model.fit(features, labels, features, labels, config)
+
+    np.testing.assert_array_equal(model.W1, original_hidden[0])
+    np.testing.assert_array_equal(model.b1, original_hidden[1])
+    assert not np.array_equal(model.W2, original_output[0])
+    assert not np.array_equal(model.b2, original_output[1])
 
 
 def test_backpropagation_matches_finite_difference_gradients():
