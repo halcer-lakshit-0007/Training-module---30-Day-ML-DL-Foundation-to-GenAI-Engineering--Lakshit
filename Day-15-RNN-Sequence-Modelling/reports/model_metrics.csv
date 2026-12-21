@@ -1,0 +1,5 @@
+model,split,accuracy,loss
+most_frequent,validation,0.5111111111111111,
+most_frequent,test,0.5388888888888889,
+simple_rnn,validation,0.5333333333333333,0.7229047179765508
+simple_rnn,test,0.48333333333333334,0.7258764385875193

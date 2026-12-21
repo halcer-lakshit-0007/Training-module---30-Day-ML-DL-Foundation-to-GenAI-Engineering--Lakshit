@@ -1,0 +1,3 @@
+Split sizes: {'train': 840, 'validation': 180, 'test': 180}
+Simple RNN test accuracy: 0.483
+Report: /Users/lakshit_halcer/Desktop/task day 9/Training-module---30-Day-ML-DL-Foundation-to-GenAI-Engineering--Lakshit/Day-15-RNN-Sequence-Modelling/reports/experiment_report.md

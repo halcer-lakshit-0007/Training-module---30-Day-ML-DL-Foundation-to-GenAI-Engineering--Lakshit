@@ -1,0 +1,8 @@
+tensor,shape
+train_x,"(840, 16)"
+train_y,"(840,)"
+validation_x,"(180, 16)"
+validation_y,"(180,)"
+test_x,"(180, 16)"
+test_y,"(180,)"
+hidden_states,"(batch, 12) at final step"
