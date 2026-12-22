@@ -1,0 +1,2 @@
+model,window_size,hidden_size,vocabulary_size,train_loss,train_accuracy,validation_loss,validation_accuracy,validation_perplexity,test_loss,test_accuracy,test_perplexity
+NumPy GRU,12,32,29,0.2345326530403074,0.9155982905982906,4.534267587492306,0.2916666666666667,93.15526223355617,5.175766250594232,0.2866666666666667,176.93213670261875

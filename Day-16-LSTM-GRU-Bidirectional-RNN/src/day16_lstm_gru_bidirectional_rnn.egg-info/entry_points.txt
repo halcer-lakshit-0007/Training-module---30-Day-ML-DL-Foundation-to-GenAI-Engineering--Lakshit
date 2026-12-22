@@ -1,0 +1,2 @@
+[console_scripts]
+gru-next-token = day16_gru.cli:main

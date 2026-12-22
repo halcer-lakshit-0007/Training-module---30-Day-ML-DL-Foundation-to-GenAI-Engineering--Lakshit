@@ -1,0 +1,4 @@
+Prompt: Support tickets 
+Generated: describe a probseful evidence. The inpued scr thevidence. Th
+
+Interpretation: Samples are model likelihood output, not verified facts.

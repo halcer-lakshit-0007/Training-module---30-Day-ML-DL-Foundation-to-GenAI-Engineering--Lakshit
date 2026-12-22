@@ -1,0 +1,5 @@
+Vocabulary size: 29
+Split sizes: {'train': 156, 'validation': 24, 'test': 25}
+Validation perplexity: 93.155
+Test perplexity: 176.932
+Report: /Users/lakshit_halcer/Desktop/task day 9/Training-module---30-Day-ML-DL-Foundation-to-GenAI-Engineering--Lakshit/Day-16-LSTM-GRU-Bidirectional-RNN/reports/experiment_report.md

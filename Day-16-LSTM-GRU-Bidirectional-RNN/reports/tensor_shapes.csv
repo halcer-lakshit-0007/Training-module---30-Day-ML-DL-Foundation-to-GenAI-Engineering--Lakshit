@@ -1,0 +1,8 @@
+tensor,shape
+train_x,"(156, 12)"
+train_y,"(156, 12)"
+validation_x,"(24, 12)"
+validation_y,"(24, 12)"
+test_x,"(25, 12)"
+test_y,"(25, 12)"
+probabilities,"(2, 12, 29)"
