@@ -1,0 +1,2 @@
+[console_scripts]
+transformer-attention = day17_transformers.cli:main

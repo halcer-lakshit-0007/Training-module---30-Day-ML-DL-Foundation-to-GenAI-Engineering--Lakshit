@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "day17-transformers-attention"
+version = "1.0.0"
+description = "Day 17 - scaled dot-product attention and pretrained Transformer inference"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy==1.26.4",
+    "pandas==2.2.3",
+    "fastapi==0.115.12",
+    "uvicorn==0.34.2",
+    "pydantic==2.10.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2", "httpx==0.28.1"]
+full = ["transformers==4.49.0", "torch>=2.0.0"]
+
+[project.scripts]
+transformer-attention = "day17_transformers.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers"

@@ -1,0 +1,4 @@
+tensor,shape
+mha_input,"(2, 6, 16)"
+mha_output,"(2, 6, 16)"
+mha_weights,"(2, 2, 6, 6)"

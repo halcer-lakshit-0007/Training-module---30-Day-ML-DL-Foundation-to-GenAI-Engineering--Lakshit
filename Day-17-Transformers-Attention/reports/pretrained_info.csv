@@ -1,0 +1,8 @@
+property,value
+model_name,distilgpt2
+model_class,GPT2LMHeadModel
+num_parameters,81912576
+max_length,1024
+vocabulary_size,50257
+sample_input,Support tickets
+sample_output,Support tickets to the 2018 Winter Olympics and the 2017 Winter Olympics.

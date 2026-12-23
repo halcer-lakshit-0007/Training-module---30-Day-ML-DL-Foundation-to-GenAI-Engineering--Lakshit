@@ -1,0 +1,7 @@
+tensor,shape
+queries,"(6, 8)"
+keys,"(6, 8)"
+values,"(6, 8)"
+scores,"(6, 6)"
+attention_weights,"(6, 6)"
+output,"(6, 8)"
