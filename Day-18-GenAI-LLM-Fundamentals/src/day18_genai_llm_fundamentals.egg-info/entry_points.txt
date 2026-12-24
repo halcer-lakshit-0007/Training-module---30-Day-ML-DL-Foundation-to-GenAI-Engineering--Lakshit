@@ -1,0 +1,2 @@
+[console_scripts]
+llm-inference = day18_llm.cli:main

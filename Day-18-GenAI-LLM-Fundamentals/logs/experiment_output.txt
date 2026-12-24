@@ -1,0 +1,5 @@
+  warnings.warn(
+Device set to use mps:0
+Device set to use mps:0
+Output paths: ['tokenization_samples.csv', 'temperature_comparison.csv', 'evaluation_results.csv', 'experiment_report.md']
+Report: /Users/lakshit_halcer/Desktop/task day 9/Training-module---30-Day-ML-DL-Foundation-to-GenAI-Engineering--Lakshit/Day-18-GenAI-LLM-Fundamentals/reports/experiment_report.md

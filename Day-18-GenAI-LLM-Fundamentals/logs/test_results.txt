@@ -1,0 +1,6 @@
+............                                                             [100%]
+=============================== warnings summary ===============================
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+12 passed, 1 warning in 9.93s

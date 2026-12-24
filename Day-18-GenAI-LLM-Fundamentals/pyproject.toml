@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "day18-genai-llm-fundamentals"
+version = "1.0.0"
+description = "Day 18 - LLM inference experiment with tokenization, evaluation and safety"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy==1.26.4",
+    "pandas==2.2.3",
+    "fastapi==0.115.12",
+    "uvicorn==0.34.2",
+    "pydantic==2.10.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2", "httpx==0.28.1"]
+full = ["transformers==4.49.0", "torch>=2.0.0"]
+
+[project.scripts]
+llm-inference = "day18_llm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = [
+    "ignore::urllib3.exceptions.NotOpenSSLWarning",
+]
+addopts = "-ra --strict-markers"

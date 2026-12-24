@@ -1,0 +1,7 @@
+text,num_characters,num_tokens,ratio,token_ids,tokens
+Support tickets,15,2,7.5,"[15514, 8587]","['Support', 'Ġtickets']"
+Support tickets describe a problem clearly.,43,7,6.14,"[15514, 8587, 6901, 257, 1917, 4084, 13]","['Support', 'Ġtickets', 'Ġdescribe', 'Ġa', 'Ġproblem', 'Ġclearly', '.']"
+"Hello, world!",13,4,3.25,"[15496, 11, 995, 0]","['Hello', ',', 'Ġworld', '!']"
+A very long word: antidisestablishmentarianism,46,10,4.6,"[32, 845, 890, 1573, 25, 1885, 29207, 44390, 3699, 1042]","['A', 'Ġvery', 'Ġlong', 'Ġword', ':', 'Ġant', 'idis', 'establishment', 'arian', 'ism']"
+Numbers 42 and 3.14159,22,7,3.14,"[49601, 5433, 290, 513, 13, 1415, 19707]","['Numbers', 'Ġ42', 'Ġand', 'Ġ3', '.', '14', '159']"
+,0,0,0.0,[],[]

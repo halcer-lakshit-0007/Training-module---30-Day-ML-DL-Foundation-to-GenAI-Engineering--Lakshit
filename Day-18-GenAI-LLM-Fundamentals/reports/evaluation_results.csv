@@ -1,0 +1,70 @@
+prompt,generated_text,char_count,token_count,failure_type
+The capital of France is," the most expensive city in the world, with the average price of a single house falling by more than $2,000 a month.
+
+
+",24,27,hallucination_likely
+Support tickets describe," the price of tickets.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+",24,7,none
+Explain why the sky appears blue.," The sky looks white, but it is not clear what it is.
+
+A blue sky is the perfect place to go for a trip to explore",33,32,none
+What is 2 + 2?,"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+",14,5,empty
+Summarise: The quick brown fox jumps over the lazy dog.," The dog is the same as the lazy dog. The dog is the same as the lazy dog.
+
+
+
+The dog is the same as",55,34,none
